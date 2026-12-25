@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Font preview (live)</title>
     <!-- Dev-only: shows the live site in another font. Use ?font=1 to ?font=8, or 2b, ?size= for the body text size and ?space=1
-         for more room around everything
+         for more room around everything, and ?bar=1 for the title and
+         navbar on one strip
          (see experimental.html); the font files are in experiments/fonts/.
          The production build does not include this file. -->
     <style>
@@ -63,6 +64,29 @@
         }
       `;
 
+      // Title at the left end of the strip, navbar at the right end.
+      const ONE_STRIP = `
+        .frame { display: grid; grid-template-columns: 1fr auto; }
+        .header, .navbar { background: var(--color-navbar); }
+        .header {
+          display: flex;
+          align-items: center;
+          padding: 24px 32px;
+          text-align: left;
+        }
+        .header h1 { font-size: 28px; }
+        .navbar { grid-auto-columns: 124px; }
+        .navbar__link:first-child { border-left: 1px solid var(--color-border); }
+        .page { grid-column: 1 / -1; }
+        /* Too narrow for one line: the title sits above the navbar. */
+        @media (max-width: 1000px) {
+          .frame { grid-template-columns: 1fr; }
+          .header { justify-content: center; border-bottom: 0; }
+          .navbar { grid-auto-columns: 1fr; border-top: 1px solid var(--color-border); }
+          .navbar__link:first-child { border-left: 0; }
+        }
+      `;
+
       const frame = document.querySelector("iframe");
 
       frame.onload = () => {
@@ -75,6 +99,9 @@
 
         // ?space=1 adds more room around everything.
         if (params.get("space")) add("style", { textContent: SPACIOUS });
+
+        // ?bar=1 puts the title and the navbar on one purple strip.
+        if (params.get("bar")) add("style", { textContent: ONE_STRIP });
 
         const choice = FONTS[params.get("font")];
         if (!choice) return;
