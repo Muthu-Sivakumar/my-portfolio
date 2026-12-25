@@ -1,0 +1,167 @@
+/* Draft: a "modern" take on the About page, in the Lavender palette.
+   Loaded on top of src/styles/theme.css for experiments only; the live site
+   does not use this file. Same content and markup, different styling. */
+:root {
+  --color-muted: #6b5a78;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 20px;
+}
+
+/* A soft card instead of a ruled box. */
+.frame {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgb(35 26 43 / 0.22);
+  overflow: hidden;
+}
+
+/* The title becomes a small wordmark, on one row with the navigation. */
+.header {
+  padding: 22px 0 22px 48px;
+  border: 0;
+  text-align: left;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Pill links; the current page is filled with the text color. */
+.navbar {
+  display: flex;
+  gap: 6px;
+  padding: 0 48px 0 0;
+  background: none;
+  border: 0;
+}
+
+.navbar__link {
+  min-height: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.navbar__link + .navbar__link {
+  border: 0;
+}
+
+.navbar__link:hover {
+  font-weight: 500;
+  background: var(--color-navbar);
+}
+
+.navbar__link.active {
+  font-weight: 600;
+  color: var(--color-surface);
+  background: var(--color-text);
+}
+
+.page {
+  grid-column: 1 / -1;
+  padding: 40px 48px 56px;
+  font-size: 17px;
+  line-height: 1.65;
+  border-top: 1px solid rgb(35 26 43 / 0.1);
+}
+
+/* The text is centered against the height of the photo. */
+.about__split {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transform: none;
+}
+
+/* A large, left-aligned greeting leads the page. */
+.page .about__welcome {
+  top: 0;
+  margin: 0 0 4px;
+  text-align: left;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.about__text .about__section:first-of-type {
+  align-self: auto;
+  padding-bottom: 0;
+}
+
+/* Section names become small labels above the text. */
+.about__heading {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-muted);
+}
+
+.about__section p {
+  margin: 0;
+}
+
+.page a {
+  font-weight: 600;
+  text-decoration-color: var(--color-background);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.page a:hover {
+  text-decoration-color: var(--color-text);
+}
+
+.about__image {
+  width: 420px;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(35 26 43 / 0.25);
+}
+
+@media (max-width: 900px) {
+  .about__split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .page .about__welcome {
+    font-size: 40px;
+  }
+}
+
+/* On phones the wordmark sits above the navigation. */
+@media (max-width: 700px) {
+  .frame {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 22px 24px 12px;
+  }
+
+  .navbar {
+    padding: 0 18px 18px;
+  }
+
+  .page {
+    padding: 28px 24px 36px;
+  }
+}
