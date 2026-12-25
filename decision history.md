@@ -209,6 +209,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** go with version 9 on [experimental.html](experimental.html): "Welcome!" centered in the left column, more space below the navbar, and the text 6px below the top of the photo.
 - **Why:** *(add your note)*
 
+### 44. Space between the two sections
+- **Decision:** keep "Myself" and "Portfolio" 24px apart, both beside the photo and stacked above it. "Welcome!" and "Portfolio" keep their places beside the photo.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
