@@ -1,11 +1,28 @@
+import { Link } from "react-router-dom";
 import data from "../../data/portfolio.template.json";
+
+// Turns [words](/page) in the JSON text into a link to that page.
+function withLinks(text) {
+  // Splitting on the two captured groups gives: text, words, page, text, ...
+  const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/);
+  return parts.map((part, i) => {
+    if (i % 3 === 1) {
+      return (
+        <Link key={i} to={parts[i + 1]}>
+          {part}
+        </Link>
+      );
+    }
+    return i % 3 === 0 ? part : null;
+  });
+}
 
 function Section({ section }) {
   return (
     <section className="about__section">
       <h3 className="about__heading">{section.heading}</h3>
       {section.paragraphs.map((text) => (
-        <p key={text}>{text}</p>
+        <p key={text}>{withLinks(text)}</p>
       ))}
       {section.highlight && <p className="about__highlight">{section.highlight}</p>}
     </section>

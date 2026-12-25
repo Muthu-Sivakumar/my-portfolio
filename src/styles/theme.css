@@ -108,6 +108,12 @@ html {
   font-size: 26px;
 }
 
+/* Links in page text use the text color and stay underlined. */
+.page a {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
 .about__section {
   margin-bottom: 24px;
 }

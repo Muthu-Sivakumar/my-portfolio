@@ -168,6 +168,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** change the "About Myself" heading to "Brief Intro".
 - **Why:** *(add your note)*
 
+### 34. About text and section names
+- **Decision:** write my own intro, rename the sections to "Myself" and "Portfolio", and describe my work under "Portfolio" with a "here" link to My Work.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

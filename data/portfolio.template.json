@@ -4,17 +4,16 @@
     "welcome": "Welcome!",
     "sections": [
       {
-        "heading": "Brief Intro",
+        "heading": "Myself",
         "paragraphs": [
           "Hello! My full name is Muthuraman, but I go by Muthu. I graduated from UT Dallas in December 2026 and am located in Dallas, TX. I'm looking for full-stack SWE roles and am open to relocation."
         ]
       },
       {
-        "heading": "What I Do",
+        "heading": "Portfolio",
         "showImage": true,
         "paragraphs": [
-          "Describe the work you do in plain language. Mention the areas you focus on, such as frontend, backend, or research, and the tools you use most.",
-          "Describe what kind of collaborator you are: how you communicate, how you approach problems, and what teammates can expect from you."
+          "This portfolio covers my full-stack experience. My work covers a personal blog, a gaming platform, and contract work. Click [here](/work) to see more."
         ]
       }
     ],
