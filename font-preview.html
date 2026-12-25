@@ -6,7 +6,7 @@
     <title>Font preview (live)</title>
     <!-- Dev-only: shows the live site in another font. Use ?font=1 to ?font=8, or 2b, ?size= for the body text size and ?space=1
          for more room around everything, and ?bar=1 for the title and
-         navbar on one strip
+         navbar on one strip, or ?strip=light / purple for the pill-link strip
          (see experimental.html); the font files are in experiments/fonts/.
          The production build does not include this file. -->
     <style>
@@ -87,6 +87,47 @@
         }
       `;
 
+      // Title on the left, pill links on the right and a faint line below, as in
+      // the modern design. The font stays the page's own.
+      const pillStrip = (color) => `
+        .frame { display: grid; grid-template-columns: 1fr auto; }
+        .header, .navbar { background: var(${color}); border: 0; }
+        .header {
+          display: flex;
+          align-items: center;
+          padding: 22px 0 22px 48px;
+          text-align: left;
+        }
+        .header h1 { font-size: 24px; }
+        .navbar {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 0 48px 0 0;
+        }
+        .navbar__link {
+          min-height: 0;
+          padding: 10px 20px;
+          border-radius: 999px;
+          font-size: 16px;
+        }
+        .navbar__link + .navbar__link { border: 0; }
+        .navbar__link:hover {
+          background: var(${color === "--color-navbar" ? "--color-surface" : "--color-navbar"});
+        }
+        .navbar__link.active {
+          color: var(--color-surface);
+          background: var(--color-text);
+        }
+        .page { grid-column: 1 / -1; border-top: 1px solid rgb(35 26 43 / 0.15); }
+        /* On phones the title sits above the navbar. */
+        @media (max-width: 700px) {
+          .frame { grid-template-columns: 1fr; }
+          .header { padding: 22px 24px 12px; }
+          .navbar { padding: 0 18px 18px; }
+        }
+      `;
+
       const frame = document.querySelector("iframe");
 
       frame.onload = () => {
@@ -102,6 +143,10 @@
 
         // ?bar=1 puts the title and the navbar on one purple strip.
         if (params.get("bar")) add("style", { textContent: ONE_STRIP });
+
+        // ?strip=light or ?strip=purple uses the modern design's top strip.
+        const strip = { light: "--color-surface", purple: "--color-navbar" }[params.get("strip")];
+        if (strip) add("style", { textContent: pillStrip(strip) });
 
         const choice = FONTS[params.get("font")];
         if (!choice) return;
