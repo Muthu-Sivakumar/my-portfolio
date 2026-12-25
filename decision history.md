@@ -184,6 +184,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** enlarge the photo to 400 x 400, start "Myself" near the top of the photo and "Portfolio" at its halfway point, and move the text down by 7.5% (30px).
 - **Why:** level with the top of the photo, the text looked too high.
 
+### 38. Keep the photo on the right
+- **Decision:** keep the text on the left and the photo on the right, after comparing with the two swapped.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
