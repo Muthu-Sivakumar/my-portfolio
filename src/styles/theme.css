@@ -142,7 +142,7 @@ html {
 .about__text .about__section:first-of-type {
   /* Side by side, rests at the bottom of its row, close to the next section. */
   align-self: end;
-  padding-bottom: 24px;
+  padding-bottom: 30px;
 }
 
 .about__heading {

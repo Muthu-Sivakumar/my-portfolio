@@ -210,7 +210,7 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Why:** *(add your note)*
 
 ### 44. Space between the two sections
-- **Decision:** keep "Myself" and "Portfolio" 24px apart, both beside the photo and stacked above it. "Welcome!" and "Portfolio" keep their places beside the photo.
+- **Decision:** keep "Myself" and "Portfolio" 30px apart, both beside the photo and stacked above it. "Welcome!" and "Portfolio" keep their places beside the photo.
 - **Why:** *(add your note)*
 
 ## Still pending
