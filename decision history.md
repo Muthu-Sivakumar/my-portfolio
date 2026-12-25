@@ -192,6 +192,11 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** change the title to "Muthuraman Sivakumar's Full-Stack Portfolio", in the page header and the browser tab.
 - **Why:** *(add your note)*
 
+### 40. Choose the shorter title
+- **Decision:** use "Muthuraman Sivakumar's Portfolio", after comparing four titles on [experimental.html](experimental.html).
+- **Why:** I like it best.
+- **Replaces:** decision 39.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
