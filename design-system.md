@@ -7,8 +7,8 @@ The master style record. Every page loop reads this first. The values live in [s
 | Use | Value |
 |---|---|
 | Page background | [lavender tile](public/images/background-tile-lavender.png) (100x100, repeated), faded by a 67.5% wash of `#ab9db1` |
-| Content frame | `#f4f0f6` (pale lavender) |
-| Navbar | `#cdbfd6` (lilac) |
+| Content frame | `#ede7f0` (lavender off-white) |
+| Top strip | `#cdbfd6` (lilac) |
 | Text and borders | `#231a2b` (deep plum) |
 
 The palette is "E: Lavender", chosen from the comparison page ([palettes.html](palettes.html)).
@@ -16,18 +16,18 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 ## Fonts
 
 - Times New Roman, serif, everywhere.
-- Site title 36px, page title 26px, body and section headings 16px, navbar 14px.
-- Body line spacing 1.5.
+- Site title 24px, page title 26px, section headings 16px, navbar 16px, body 18px.
+- Body line spacing 1.65.
 
 ## Layout
 
-- One centered frame, up to 1044px wide, with a 1px border. It is centered horizontally. About Me is centered vertically, and every other page starts at the same top position.
-- Inside the frame: title header, navbar, then page content.
-- Navbar: equal-width cells divided by 1px lines. The current page is bold.
+- One centered frame, up to 1140px wide, with a 1px border. It is centered horizontally. About is centered vertically, and every other page starts at the same top position.
+- Top strip: the site title on the left and the navbar on the right, on lilac, with a 1px dark line below. Up to 900px wide, the title sits above the navbar.
+- Navbar: pill links. The current page is filled with the text color; hover is off-white.
+- Page padding: 56px top and sides, 48px bottom (40px and 32px up to 900px wide).
 - Section headings: bold, italic, underlined.
-- Images: 3px border. The About image is 400 x 400px, 35px from the right edge of the frame, matching the text on the left.
-- About text beside the image: "Welcome!" centered at the top of the text column, then the sections in two equal rows, all 6px below the top of the image, with "Welcome!" a further 6px down when beside the image. "Myself" rests at the bottom of its row, 30px above "Portfolio" (the same gap as when stacked). Below 900px wide, the image stacks under the text.
-- 35px of space between the navbar and the page content.
+- Images: 3px border. The About image is 460 x 460px.
+- About text beside the image: "Welcome!" centered at the top of the text column, then the two sections. Up to 1000px wide, the image stacks under the text.
 
 ## Not decided yet
 

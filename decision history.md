@@ -225,6 +225,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** make the original (non-modern) design the live site again, replacing entry 46. Keep the modern design with Outfit for future experimentation, on the branch `design/modern-f4` and on [modern-preview.html](modern-preview.html).
 - **Why:** *(add your note)*
 
+### 48. Spacious design with a purple top strip
+- **Decision:** make version 4b from [experimental.html](experimental.html) the live site: 18px body text, more space around everything, title and pill navbar on one purple strip with a dark line below, and a deeper off-white (`#ede7f0`). The previous design is saved on the branch `design/classic`.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

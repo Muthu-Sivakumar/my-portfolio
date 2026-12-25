@@ -1,7 +1,7 @@
 /* Shared theme. Values are recorded in design-system.md. */
 :root {
   --color-background: #ab9db1;
-  --color-surface: #f4f0f6;
+  --color-surface: #ede7f0;
   --color-navbar: #cdbfd6;
   --color-text: #231a2b;
   --color-border: #231a2b;
@@ -40,7 +40,7 @@ html {
 
 .stage {
   position: relative;
-  width: min(100%, 1044px);
+  width: min(100%, 1140px);
   margin: auto;
 }
 
@@ -53,53 +53,60 @@ html {
   inset: 0 0 auto 0;
 }
 
+/* Title and navbar share the purple strip on top; the page sits below. */
 .frame {
+  display: grid;
+  grid-template-columns: 1fr auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
 }
 
 .header {
-  text-align: center;
-  padding: 24px 16px;
-  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  padding: 22px 0 22px 48px;
+  background: var(--color-navbar);
 }
 
 .header h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: 24px;
 }
 
+/* Pill links; the current page is filled with the text color. */
 .navbar {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 48px;
   background: var(--color-navbar);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .navbar__link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 49px;
-  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 16px;
   color: var(--color-text);
   text-decoration: none;
 }
 
-.navbar__link + .navbar__link {
-  border-left: 1px solid var(--color-border);
-}
-
-.navbar__link:hover,
-.navbar__link.active {
+.navbar__link:hover {
+  background: var(--color-surface);
   font-weight: 700;
 }
 
+.navbar__link.active {
+  font-weight: 700;
+  color: var(--color-surface);
+  background: var(--color-text);
+}
+
 .page {
-  padding: 35px 35px 24px;
-  font-size: 16px;
-  line-height: 1.5;
+  grid-column: 1 / -1;
+  padding: 56px 56px 48px;
+  border-top: 1px solid var(--color-border);
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 .page h2 {
@@ -121,7 +128,7 @@ html {
 .about__split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 56px;
 }
 
 /* The text column is as tall as the image: the welcome heading, then two equal
@@ -138,6 +145,10 @@ html {
   top: 6px;
 }
 
+.page .about__welcome {
+  margin-bottom: 32px;
+}
+
 .about__text .about__section,
 .about__text .about__section p:last-child {
   margin-bottom: 0;
@@ -148,11 +159,11 @@ html {
 .about__text .about__section:first-of-type {
   /* Side by side, rests at the bottom of its row, close to the next section. */
   align-self: end;
-  padding-bottom: 30px;
+  padding-bottom: 44px;
 }
 
 .about__heading {
-  margin: 0 0 12px;
+  margin: 0 0 18px;
   font-size: 16px;
   font-style: italic;
   text-decoration: underline;
@@ -166,7 +177,7 @@ html {
   /* Against the right padding, so it is as far from the frame as the text. */
   justify-self: end;
   align-self: start;
-  width: 400px;
+  width: 460px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -176,9 +187,10 @@ html {
 }
 
 /* Narrower windows are too tight for the text to sit beside the image. */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .about__split {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
 
   .about__text {
@@ -193,5 +205,38 @@ html {
   /* Stacked under the text, the image is centered. */
   .about__image {
     justify-self: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 40px 32px;
+  }
+}
+
+/* Less side padding keeps the title on one line in half-size windows. */
+@media (max-width: 1000px) {
+  .header {
+    padding-left: 24px;
+  }
+
+  .navbar {
+    padding-right: 24px;
+  }
+}
+
+/* Narrower still, the title sits above the navbar. */
+@media (max-width: 900px) {
+  /* The breakpoint where the title would otherwise wrap. */
+  .frame {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 22px 24px 12px;
+  }
+
+  .navbar {
+    padding: 0 18px 18px;
   }
 }

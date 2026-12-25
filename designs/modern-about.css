@@ -21,6 +21,7 @@
 /* The title becomes a small wordmark, on one row with the navigation. */
 .header {
   padding: 22px 0 22px 48px;
+  background: none;
   border: 0;
   text-align: left;
 }
