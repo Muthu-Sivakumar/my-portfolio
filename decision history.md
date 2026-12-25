@@ -157,6 +157,7 @@ Options were compared side by side on [palettes.html](palettes.html).
 ### 31. Set the wash to 67.5%
 - **Decision:** make the total coverage 67.5%, and compare it with 65% on [experimental.html](experimental.html).
 - **Why:** *(add your note)*
+- **Status:** confirmed. I like the 67.5% coverage.
 - **Replaces:** decision 30.
 
 ## Still pending
