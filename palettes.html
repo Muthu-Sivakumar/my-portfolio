@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Palette comparison</title>
+    <!-- Dev-only experiment: open /palettes.html while "npm run dev" is running.
+         The production build does not include this file. -->
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: system-ui, sans-serif;
+        background: #777;
+        color: #fff;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(552px, 1fr));
+        gap: 16px;
+      }
+      h2 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      /* Each preview is a 1200x800 window drawn at 46% size. */
+      .preview {
+        width: 552px;
+        height: 368px;
+        overflow: hidden;
+      }
+      iframe {
+        width: 1200px;
+        height: 800px;
+        border: 0;
+        transform: scale(0.46);
+        transform-origin: top left;
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      // Each palette sets the color variables from src/styles/theme.css.
+      const palettes = [
+        { name: "A: Campfire (current)", background: "#c8a87a", surface: "#e2c1a5", navbar: "#c96f4e", text: "#000000", border: "#000000" },
+        { name: "B: Forest sage", background: "#8fa383", surface: "#e9ecdd", navbar: "#a9bd8f", text: "#1c2a1c", border: "#1c2a1c" },
+        { name: "C: Night sky", background: "#171a2e", surface: "#272c4a", navbar: "#4d3f7a", text: "#f2eee3", border: "#8c86b8" },
+        { name: "D: Clean slate", background: "#d5dde7", surface: "#ffffff", navbar: "#b7cbe4", text: "#14202e", border: "#14202e" },
+      ];
+
+      for (const { name, ...colors } of palettes) {
+        const card = document.createElement("section");
+        card.innerHTML = `<h2>${name}</h2><div class="preview"><iframe title="${name}"></iframe></div>`;
+        const frame = card.querySelector("iframe");
+        frame.addEventListener("load", () => {
+          const style = frame.contentDocument.documentElement.style;
+          for (const [key, value] of Object.entries(colors)) {
+            style.setProperty(`--color-${key}`, value);
+          }
+        });
+        frame.src = "./";
+        document.querySelector("main").append(card);
+      }
+    </script>
+  </body>
+</html>
