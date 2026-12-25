@@ -149,6 +149,11 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** add a second 65% wash over the tile (about 88% together).
 - **Why:** *(add your note)*
 
+### 30. Lighten the second wash
+- **Decision:** replace the second 65% wash with a 15% wash (about 70% together), and compare it with a single 65% wash on [experimental.html](experimental.html).
+- **Why:** *(add your note)*
+- **Replaces:** decision 29.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
