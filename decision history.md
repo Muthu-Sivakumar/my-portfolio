@@ -145,6 +145,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** fade the lavender tile with a 65% wash of its background color, after comparing it with a flat color and a larger tile on [experimental.html](experimental.html).
 - **Why:** the tiled pattern was too contrasting, and I want to reduce eye strain.
 
+### 29. Fade the tile further
+- **Decision:** add a second 65% wash over the tile (about 88% together).
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
