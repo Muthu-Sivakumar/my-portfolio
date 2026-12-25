@@ -45,10 +45,10 @@
         { name: "A: Campfire (current)", background: "#c8a87a", surface: "#e2c1a5", navbar: "#c96f4e", text: "#000000", border: "#000000" },
         { name: "B: Forest sage", background: "#8fa383", surface: "#e9ecdd", navbar: "#a9bd8f", text: "#1c2a1c", border: "#1c2a1c" },
         { name: "C: Night sky", background: "#171a2e", surface: "#272c4a", navbar: "#4d3f7a", text: "#f2eee3", border: "#8c86b8" },
-        { name: "D: Clean slate", background: "#d5dde7", surface: "#ffffff", navbar: "#b7cbe4", text: "#14202e", border: "#14202e" },
+        { name: "D: Clean slate", background: "#d5dde7", surface: "#ffffff", navbar: "#b7cbe4", text: "#14202e", border: "#14202e", tile: "images/background-tile.png" },
       ];
 
-      for (const { name, ...colors } of palettes) {
+      for (const { name, tile, ...colors } of palettes) {
         const card = document.createElement("section");
         card.innerHTML = `<h2>${name}</h2><div class="preview"><iframe title="${name}"></iframe></div>`;
         const frame = card.querySelector("iframe");
@@ -56,6 +56,10 @@
           const style = frame.contentDocument.documentElement.style;
           for (const [key, value] of Object.entries(colors)) {
             style.setProperty(`--color-${key}`, value);
+          }
+          // An optional image, repeated as tiles over the page background.
+          if (tile) {
+            frame.contentDocument.body.style.backgroundImage = `url("${tile}")`;
           }
         });
         frame.src = "./";
