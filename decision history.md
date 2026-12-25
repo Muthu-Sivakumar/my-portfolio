@@ -221,6 +221,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** replace the boxed, Times New Roman layout with the modern draft (rounded card, pill navbar, large left-aligned "Welcome!", small capital section labels, sizes that grow in wide windows), using font F4, Outfit, from [experimental.html](experimental.html). Replaces the layout choices in entries 43-45 and the earlier fonts and borders.
 - **Why:** the earlier version of the draft looked too generic without a distinct font. *(add your note)*
 
+### 47. Back to the original design
+- **Decision:** make the original (non-modern) design the live site again, replacing entry 46. Keep the modern design with Outfit for future experimentation, on the branch `design/modern-f4` and on [modern-preview.html](modern-preview.html).
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

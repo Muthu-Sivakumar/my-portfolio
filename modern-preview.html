@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Modern draft (live preview)</title>
     <!-- Dev-only: shows the live site with designs/modern-about.css on top.
-         Add ?font=1 to ?font=8 to try a font pairing (see experimental.html);
+         Shows font F4; add ?font=1 to ?font=8 to try another pairing (see experimental.html);
          the font files are in experiments/fonts/. The production build does
          not include this file. -->
     <style>
@@ -45,7 +45,8 @@
         const add = (tag, props) => doc.head.append(Object.assign(doc.createElement(tag), props));
         add("link", { rel: "stylesheet", href: "/designs/modern-about.css" });
 
-        const choice = FONTS[new URLSearchParams(location.search).get("font")];
+        // F4 (Outfit), the preferred pairing, unless another is asked for.
+        const choice = FONTS[new URLSearchParams(location.search).get("font") || 4];
         if (!choice) return;
         const [heading, body, weight] = choice;
         add("link", { rel: "stylesheet", href: "/experiments/fonts/fonts.css" });
