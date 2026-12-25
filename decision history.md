@@ -180,6 +180,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** move the About photo so its margin to the box matches the text's margin on the left.
 - **Why:** *(add your note)*
 
+### 37. Larger photo, text aligned to it
+- **Decision:** enlarge the photo to 400 x 400, start "Myself" near the top of the photo and "Portfolio" at its halfway point, and move the text down by 7.5% (30px).
+- **Why:** level with the top of the photo, the text looked too high.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

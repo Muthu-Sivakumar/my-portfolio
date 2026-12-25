@@ -41,7 +41,7 @@ export default function About() {
 
       {split > 0 && (
         <div className="about__split">
-          <div>
+          <div className="about__text">
             {sections.slice(0, split).map((section) => (
               <Section key={section.heading} section={section} />
             ))}

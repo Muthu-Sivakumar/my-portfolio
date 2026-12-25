@@ -122,13 +122,24 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: center;
 }
 
-/* No trailing space in the text column, so the image centers on the text. */
-.about__split .about__section:last-child,
-.about__split .about__section:last-child p:last-child {
+/* The text column is as tall as the image, in two equal halves. It sits 30px
+   (7.5% of the image) lower, because text level with the top looks too high. */
+.about__text {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  transform: translateY(30px);
+}
+
+.about__text .about__section,
+.about__text .about__section p:last-child {
   margin-bottom: 0;
+}
+
+/* Keeps the sections apart if the text ever fills its half. */
+.about__text .about__section:first-child {
+  padding-bottom: 24px;
 }
 
 .about__heading {
@@ -145,7 +156,8 @@ html {
 .about__image {
   /* Against the right padding, so it is as far from the frame as the text. */
   justify-self: end;
-  width: 320px;
+  align-self: start;
+  width: 400px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -161,9 +173,15 @@ html {
   text-decoration: underline;
 }
 
-@media (max-width: 560px) {
+/* Narrower windows are too tight for the text to sit beside the image. */
+@media (max-width: 900px) {
   .about__split {
     grid-template-columns: 1fr;
+  }
+
+  .about__text {
+    grid-template-rows: auto;
+    transform: none;
   }
 
   /* Stacked under the text, the image is centered. */
