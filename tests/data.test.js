@@ -26,8 +26,8 @@ const cardChecks = {
   writeupUrl: isHttpUrl,
 };
 
-test("about section has name, welcome, sections, and closing", () => {
-  for (const field of ["name", "welcome", "closing"]) {
+test("about section has name, welcome, and sections", () => {
+  for (const field of ["name", "welcome"]) {
     assert.ok(isNonEmptyString(data.about?.[field]), `about.${field} is missing or empty`);
   }
   // May be empty while the image is still a blank space.

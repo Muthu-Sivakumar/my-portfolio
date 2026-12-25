@@ -166,13 +166,6 @@ html {
   border: 3px solid var(--color-border);
 }
 
-.about__closing {
-  margin: 32px 0 0;
-  text-align: center;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 /* Narrower windows are too tight for the text to sit beside the image. */
 @media (max-width: 900px) {
   .about__split {

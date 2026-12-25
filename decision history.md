@@ -197,6 +197,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Why:** I like it best.
 - **Replaces:** decision 39.
 
+### 41. Remove the closing line
+- **Decision:** remove "Thanks for visiting!" from the About page.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

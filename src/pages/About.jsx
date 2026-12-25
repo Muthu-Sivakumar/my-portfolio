@@ -30,7 +30,7 @@ function Section({ section }) {
 }
 
 export default function About() {
-  const { name, welcome, sections, closing, imageUrl } = data.about;
+  const { name, welcome, sections, imageUrl } = data.about;
   // The image sits to the right of the sections from the first one up to
   // the one marked "showImage" in the JSON, level with the first heading.
   const split = sections.findIndex((section) => section.showImage) + 1;
@@ -57,8 +57,6 @@ export default function About() {
       {sections.slice(split).map((section) => (
         <Section key={section.heading} section={section} />
       ))}
-
-      <p className="about__closing">{closing}</p>
     </div>
   );
 }
