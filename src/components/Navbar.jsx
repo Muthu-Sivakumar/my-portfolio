@@ -4,7 +4,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <NavLink to="/" end className="navbar__link">
-        About Me
+        About
       </NavLink>
       <NavLink to="/work" className="navbar__link">
         My Work

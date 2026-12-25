@@ -160,6 +160,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Status:** confirmed. I like the 67.5% coverage.
 - **Replaces:** decision 30.
 
+### 32. About Me wording
+- **Decision:** title the site "Muthuraman Sivakumar", shorten the closing line to "Thanks for visiting!", rename the "About Me" page to "About", and rename the "Who am I?" section to "About Myself".
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
