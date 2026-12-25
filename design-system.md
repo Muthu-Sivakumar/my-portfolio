@@ -16,7 +16,8 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 ## Fonts
 
 - Times New Roman, serif, everywhere.
-- Site title 36px, page title 26px, body and section headings 13px, navbar 12px.
+- Site title 36px, page title 26px, body and section headings 16px, navbar 12px.
+- Body line spacing 1.5.
 
 ## Layout
 

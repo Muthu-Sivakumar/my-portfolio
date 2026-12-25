@@ -133,6 +133,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Why:** *(add your note)*
 - **Replaces:** the tan and terracotta colors used for the first About Me layout.
 
+### 26. Larger text and wider line spacing
+- **Decision:** raise body text and section headings from 13px to 16px, and line spacing from 1.25 to 1.5, after comparing both on [experimental.html](experimental.html).
+- **Why:** to reduce eye strain when looking at the site.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
