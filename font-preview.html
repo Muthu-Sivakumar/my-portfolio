@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Font preview (live)</title>
-    <!-- Dev-only: shows the live site in another font. Use ?font=1 to ?font=8, or 2b
+    <!-- Dev-only: shows the live site in another font. Use ?font=1 to ?font=8, or 2b, and ?size= for the body text size
          (see experimental.html); the font files are in experiments/fonts/.
          The production build does not include this file. -->
     <style>
@@ -41,11 +41,16 @@
       const frame = document.querySelector("iframe");
 
       frame.onload = () => {
-        const choice = FONTS[new URLSearchParams(location.search).get("font")];
-        if (!choice) return;
-        const [heading, body, weight] = choice;
+        const params = new URLSearchParams(location.search);
         const doc = frame.contentDocument;
         const add = (tag, props) => doc.head.append(Object.assign(doc.createElement(tag), props));
+        // ?size=18 sets the body text size in pixels (the site uses 16).
+        const size = Number(params.get("size"));
+        if (size) add("style", { textContent: `.page { font-size: ${size}px; }` });
+
+        const choice = FONTS[params.get("font")];
+        if (!choice) return;
+        const [heading, body, weight] = choice;
         add("link", { rel: "stylesheet", href: "/experiments/fonts/fonts.css" });
         add("style", {
           textContent: `
