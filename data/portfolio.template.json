@@ -1,0 +1,39 @@
+{
+  "about": {
+    "name": "Your Name",
+    "heroParagraph": "A brief paragraph about who you are, what you do, and the kind of collaborator you are. Keep it short enough to fit on one screen.",
+    "imageUrl": "/images/profile.jpg"
+  },
+  "work": {
+    "fullStack": [
+      {
+        "id": "project-one",
+        "title": "Project Title",
+        "dates": "2025 Jan - 2026 Mar",
+        "imageUrl": "/images/work/project-one.png",
+        "descriptionPhrase": "Short Phrase Here",
+        "description": "One or two sentences in plain language describing what the project does and why it matters.",
+        "tags": ["Full-Stack", "User Platform"],
+        "writeupUrl": "https://github.com/your-username/project-one/blob/main/WRITEUP.md"
+      }
+    ],
+    "research": [
+      {
+        "id": "research-one",
+        "title": "Research Title",
+        "dates": "2024 Mar - 2025 Feb",
+        "imageUrl": "/images/work/research-one.png",
+        "descriptionPhrase": "Short Phrase Here",
+        "description": "One or two sentences in plain language describing the research question and the outcome.",
+        "tags": ["Research"],
+        "writeupUrl": "https://example.com/research-one-writeup"
+      }
+    ]
+  },
+  "contact": {
+    "email": "you@example.com",
+    "linkedin": "https://www.linkedin.com/in/your-username",
+    "github": "https://github.com/your-username",
+    "x": "https://x.com/your-username"
+  }
+}

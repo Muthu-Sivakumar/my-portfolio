@@ -1,0 +1,100 @@
+# Decision History
+
+A running log of the decisions made while building this portfolio, oldest first. "Why" records only reasons that were stated at the time. Where it says *(add your note)*, no reason was given.
+
+## 2026-12-24
+
+### 1. Build a portfolio site
+- **Decision:** one place to host all my projects, plus a little about me, built from a phased plan.
+- **Why:** to show my work and who I am.
+
+### 2. First stack: Spring Boot and React, with Maven
+- **Decision:** Spring Boot backend (built with Maven) and React frontend.
+- **Why:** *(add your note)*
+- **Status:** backend replaced by decision 6.
+
+### 3. Content comes from a JSON file, shown as cards
+- **Decision:** I provide the data in a JSON file, and it is displayed in "cards".
+- **Why:** *(add your note)*
+
+### 4. Audience, message, and design direction
+- **Decision:** recorded in [spec.md](spec.md).
+  - **Audience:** developers, technical hiring managers, recruiters, and laypeople.
+  - **Goals:** clarity, easy first-time navigation, and consistent organization.
+  - **Pages:** About Me (home), My Work (Full-stack and Research), and Contact.
+  - **Cards:** styled like Pokémon trading cards.
+- **Why:** non-technical visitors should quickly grasp what I've done, and technical visitors should understand my design, testing, and CI/CD choices.
+
+### 5. Visitor analytics
+- **Question:** how to capture visitor analytics on GitHub hosting.
+- **Decision:** Cloudflare Web Analytics (confirmed later, after the plan review).
+- **Why:** *(add your note)*. It was suggested as free and cookieless.
+
+### 6. Static site: React with Vite, no backend
+- **Decision:** drop the backend and use React with Vite, deployed as static files.
+- **Why:** no user information is sent to or from a backend, so a full web framework isn't needed.
+- **Replaces:** the Spring Boot and Maven part of decision 2.
+
+### 7. Agree on a plan before building
+- **Decision:** write [plan.md](plan.md) and "rally" back and forth on it before building.
+- **Why:** *(add your note)*
+
+### 8. Plan review answers
+- **Routing:** separate pages.
+- **Hosting:** the default github.io domain.
+- **Stack and layout:** approved as proposed.
+- **Testing:** include a data check. My view was that static content could be checked by eye, and I added the data check after seeing what it covers.
+
+### 9. Card dates include the month
+- **Decision:** dates read like `2024 Mar - 2025 Feb`.
+- **Why:** *(add your note)*
+
+### 10. Live preview and Git workflow
+- **Decision:** run the Vite dev server so changes show live. Keep a `main` branch and a task branch per phase, commit and push with a high-level message, and merge to `main` when I confirm a task is complete.
+- **Why:** to see changes as they happen. *(add your note on the branching)*
+
+## 2026-12-25
+
+### 11. Iterative development instead of a strict linear plan
+- **Decision:** the scaffold comes first. Each page is then its own loop, switching freely between structure and theme until I'm satisfied.
+- **Why:** the theme may change while working on a page but should stay consistent across the project.
+
+### 12. A master style record
+- **Decision:** record theme, color, and feel choices in one master document (`design-system.md`) that later pages follow.
+- **Why:** so "My Work" and later pages keep the same style as "About Me".
+
+### 13. Pages can be revisited
+- **Decision:** the page loops are connected, so later work can reopen an earlier page.
+- **Why:** work on a later step can influence previous pages.
+
+### 14. Plan shown as one workflow diagram
+- **Decision:** section 4 of [plan.md](plan.md) is a single diagram covering all steps, with the loop explanation at the start of the iterative part. The old "Next step" section was removed.
+- **Why:** so a developer can see the linear and iterative parts, and for convenience when reading.
+
+### 15. A branch for every page
+- **Decision:** `page/about`, `page/my-work`, and `page/contact`, kept for the whole project.
+- **Why:** my workflow is iterative and cyclical. I may change About Me, move to My Work, and then want to change About Me again.
+- **Replaces:** the one-branch-per-phase part of decision 10 for the page steps.
+
+## Choices Claude made (not yet reviewed by me)
+
+- **Page branch upkeep:** merge `main` into a page branch before working on it, and merge shared style changes to `main` early.
+
+- **HashRouter:** page links look like `/#/work`, so they keep working on GitHub Pages.
+- **Vite `base: "./"`:** asset paths work on a github.io project page.
+- **Placeholder theme colors** in `src/styles/theme.css`, to be replaced.
+
+### 16. Scaffold complete
+- **Decision:** merge `task/1-scaffold` into `main` and create the three page branches.
+- **Why:** *(add your note)*
+
+## Still pending
+
+- Start the page loops.
+
+## Entry template
+
+### N. Short title
+- **Decision:**
+- **Why:**
+- **Replaces:** (if it changes an earlier decision)
