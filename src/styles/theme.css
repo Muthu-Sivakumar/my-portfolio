@@ -214,20 +214,8 @@ html {
   }
 }
 
-/* Less side padding keeps the title on one line in half-size windows. */
-@media (max-width: 1000px) {
-  .header {
-    padding-left: 24px;
-  }
-
-  .navbar {
-    padding-right: 24px;
-  }
-}
-
-/* Narrower still, the title sits above the navbar. */
-@media (max-width: 900px) {
-  /* The breakpoint where the title would otherwise wrap. */
+/* On phones the title sits above the navbar. */
+@media (max-width: 700px) {
   .frame {
     grid-template-columns: 1fr;
   }
