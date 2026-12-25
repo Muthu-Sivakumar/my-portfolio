@@ -90,6 +90,8 @@
       // Title on the left, pill links on the right and a faint line below, as in
       // the modern design. The font stays the page's own.
       const pillStrip = (color) => `
+        /* The purple version has a deeper off-white than the site's #f4f0f6. */
+        ${color === "--color-navbar" ? ":root { --color-surface: #ede7f0; }" : ""}
         .frame { display: grid; grid-template-columns: 1fr auto; }
         .header, .navbar { background: var(${color}); border: 0; }
         .header {
