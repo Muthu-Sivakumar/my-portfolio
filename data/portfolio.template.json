@@ -16,13 +16,6 @@
           "Describe the work you do in plain language. Mention the areas you focus on, such as frontend, backend, or research, and the tools you use most.",
           "Describe what kind of collaborator you are: how you communicate, how you approach problems, and what teammates can expect from you."
         ]
-      },
-      {
-        "heading": "How I Started",
-        "paragraphs": [
-          "A few sentences on how you got into this field and what keeps you interested in it."
-        ],
-        "highlight": "Take a look at My Work to see what I have built!"
       }
     ],
     "closing": "Thanks for visiting, and I hope you find your time here meaningful!",
