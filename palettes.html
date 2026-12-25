@@ -46,9 +46,14 @@
         { name: "D: Clean slate", background: "#d5dde7", surface: "#ffffff", navbar: "#b7cbe4", text: "#14202e", border: "#14202e", tile: "images/background-tile.png" },
         { name: "E: Lavender", background: "#ab9db1", surface: "#f4f0f6", navbar: "#cdbfd6", text: "#231a2b", border: "#231a2b", tile: "images/background-tile-lavender.png" },
         { name: "F: Mauve (#c2b6c2)", background: "#c2b6c2", surface: "#f4f0f6", navbar: "#cdbfd6", text: "#231a2b", border: "#231a2b" },
+        // Full designs: each stylesheet in designs/ changes fonts, shapes and layout too.
+        { name: "G: Minimal", css: "designs/minimal.css" },
+        { name: "H: Midnight glass", css: "designs/midnight.css" },
+        { name: "I: Soft bento", css: "designs/bento.css" },
+        { name: "J: Neo-brutalist", css: "designs/brutalist.css" },
       ];
 
-      for (const { name, tile, ...colors } of palettes) {
+      for (const { name, tile, css, ...colors } of palettes) {
         const card = document.createElement("section");
         card.innerHTML = `<h2>${name}</h2><div class="preview"><iframe title="${name}"></iframe></div>`;
         const frame = card.querySelector("iframe");
@@ -56,6 +61,13 @@
           const style = frame.contentDocument.documentElement.style;
           for (const [key, value] of Object.entries(colors)) {
             style.setProperty(`--color-${key}`, value);
+          }
+          // An optional stylesheet, added after the site's own styles.
+          if (css) {
+            const link = frame.contentDocument.createElement("link");
+            link.rel = "stylesheet";
+            link.href = css;
+            frame.contentDocument.head.append(link);
           }
           // An optional image, repeated as tiles over the page background.
           if (tile) {
