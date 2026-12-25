@@ -140,6 +140,8 @@ html {
 /* Keeps the sections apart when the text fills its space, as when stacked.
    first-of-type, not first-child: the welcome heading is the first child. */
 .about__text .about__section:first-of-type {
+  /* Side by side, rests at the bottom of its row, close to the next section. */
+  align-self: end;
   padding-bottom: 24px;
 }
 
