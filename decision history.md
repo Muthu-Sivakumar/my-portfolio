@@ -213,6 +213,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** keep "Myself" and "Portfolio" 30px apart, both beside the photo and stacked above it. "Welcome!" and "Portfolio" keep their places beside the photo.
 - **Why:** *(add your note)*
 
+### 45. Lower "Welcome!"
+- **Decision:** move "Welcome!" down 10px beside the photo, leaving the sections in place.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

@@ -132,6 +132,12 @@ html {
   transform: translateY(6px);
 }
 
+/* Moves only the heading down; the sections stay where they are. */
+.about__welcome {
+  position: relative;
+  top: 10px;
+}
+
 .about__text .about__section,
 .about__text .about__section p:last-child {
   margin-bottom: 0;
@@ -178,6 +184,10 @@ html {
   .about__text {
     grid-template-rows: auto;
     transform: none;
+  }
+
+  .about__welcome {
+    top: 0;
   }
 
   /* Stacked under the text, the image is centered. */
