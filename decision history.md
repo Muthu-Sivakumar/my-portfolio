@@ -141,6 +141,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** raise the navbar links from 12px to 14px.
 - **Why:** *(add your note)*
 
+### 28. Fade the background tile
+- **Decision:** fade the lavender tile with a 65% wash of its background color, after comparing it with a flat color and a larger tile on [experimental.html](experimental.html).
+- **Why:** the tiled pattern was too contrasting, and I want to reduce eye strain.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
