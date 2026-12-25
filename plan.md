@@ -37,16 +37,108 @@ My portfolio/
 └── plan.md
 ```
 
-## 4. Proposed phases
+## 4. Development approach
 
-1. **Scaffold:** create the Vite React app, confirm it builds and runs locally, and add the navbar and shared background so every page matches.
-2. **About page:** hero section with paragraph and image, sized to fit one screen without scrolling.
-3. **My Work page:** two sections (Full-stack, Research) and the Pokémon-style card component, driven by the JSON. Checked against the card layout in `spec.md`.
-4. **Contact page:** email, LinkedIn, GitHub, and X.
-5. **Theme and polish:** colors, fonts, and spacing; mobile check.
-6. **Deploy:** GitHub Actions workflow that builds and publishes to GitHub Pages, then analytics snippet.
+```
+═══ LINEAR ════════════════════════════════════════════════════════
 
-Each phase ends with a local check before moving to the next.
+        ┌──────────────────────────────┐
+        │ Step 1: Scaffold             │
+        └──────────────┬───────────────┘
+    create vite react app scaffold. ensure it runs locally.
+                       │ merge to main
+                       ▼
+═══ ITERATIVE ═════════════════════════════════════════════════════
+
+        ┌──────────────────────────────┐        How each page loop (steps 2–4) works. Each page goes
+        │ design-system.md             │        from scaffold to final product in its own loop.
+        │ (master style record)        │
+        └──────────────┬───────────────┘          ┌──────────────┐   either order,     ┌──────────────┐
+                       │ read before a loop,      │ Structure &  │ ◄─ switch freely ─► │ Theme, color │
+                       │ updated during it        │ proportions  │                     │ & feel       │
+                       ▼                          └──────┬───────┘                     └──────┬───────┘
+        ┌──────────────────────────────┐                 └─────────────────┬──────────────────┘
+   ┌──► │ Step 2: About Me     ↻ loop  │                                   ▼
+   │    └──────────────┬───────────────┘                     Owner makes changes to the project  ◄───┐
+   │                   ▲                                                   ▼                         │
+   │                   ▼                                     Review on dev server + npm test         │
+   │    ┌──────────────────────────────┐                                   ▼                         │
+   │    │ Step 3: My Work      ↻ loop  │                     Record theme changes in                 │ adjust
+   │    └──────────────┬───────────────┘                     design-system.md                        │
+   │                   ▲                                                   ▼                         │
+   │                   ▼                                           Owner satisfied? ──── no ─────────┘
+   │    ┌──────────────────────────────┐                                   │ yes
+   └──► │ Step 4: Contact      ↻ loop  │                                   ▼
+        └──────────────┬───────────────┘                     Build + data test pass → merge to main
+                       │
+                       │                                                                     
+                       │ all three pages approved
+                       ▼
+
+    Loop:
+
+        The three page loops are connected. Work starts in the
+        order 2 → 3 → 4, but a later page can send you back to
+        an earlier one.
+        
+        Structure & proportions: element layout, sizing, spacing,
+        and responsiveness. The About page must fit on one screen
+        without scrolling.
+        
+        Theme, color & feel: palette, fonts, and visual tone.
+        A page is done when the owner approves it, the build
+        passes, and the data test passes.
+
+        Master style record (design-system.md): created when the first
+        theme decisions are made in step 2. Holds the palette, fonts,
+        spacing, and card and navbar styles. When a shared style changes,
+        check that approved pages still match, and update them if needed.
+
+    Pages:
+
+        About: hero section with paragraph and image, sized to one screen.
+        My Work: two sections (Full-stack, Research) and the Pokémon-style
+        card component, driven by the JSON. Checked against the card layout in spec.md.
+        Contact: email, LinkedIn, GitHub, and X.
+
+═══ LINEAR ════════════════════════════════════════════════════════
+
+        ┌──────────────────────────────┐
+        │ Step 5: Consistency & polish │
+        └──────────────┬───────────────┘
+                       │ merge to main
+                       ▼
+        ┌──────────────────────────────┐
+        │ Step 6: Deploy               │
+        └──────────────────────────────┘
+
+    Step 5: check the whole site against design-system.md, fix any
+    drift between pages, and run a mobile and responsive check on
+    every page.
+    Step 6: GitHub Actions workflow that builds and publishes to
+    GitHub Pages, then adds the Cloudflare analytics snippet.
+
+═══ EVERY STEP ════════════════════════════════════════════════════
+
+    Each step runs on its own task branch. Each iteration gets a
+    commit with a high-level summary of the change. When the owner
+    confirms a step is complete, its branch is merged into main.
+
+    Page branches: one per page, kept for the whole project so any
+    page can be reopened at any time.
+
+        page/about      page/my-work      page/contact
+
+          main ──► page branch ──► approved ──► merge to main
+           ▲                                        │
+           └────────────────────────────────────────┘
+
+    • Before working on a page, merge main into its branch, so it
+      has the latest changes from the other pages.
+    • Commit the current page's work before switching branches.
+    • Shared styles (theme.css, design-system.md, navbar) reach the
+      other pages only through main, so merge them there early.
+```
 
 ## 5. Decisions from review (round 1)
 
@@ -62,9 +154,3 @@ The content is static, so visual review stays with you. Automated checks would b
 
 - **Build check:** the site builds without errors. Runs on every push.
 - **Data check:** the JSON has every field the cards and pages need (for example, each project has a title, dates, image, description, tags, and write-up link). Catches missing or misspelled fields before they show up as blank cards. Dates must use the format `YYYY Mon - YYYY Mon` (for example, `2024 Mar - 2025 Feb`), or a single `YYYY Mon` date.
-
-Skipping tests is also reasonable for a site this small. Your call.
-
-## 6. Next step
-
-Open items: analytics provider (question 2) and whether to add the data check (question 4). Once you answer these, I'll mark the plan agreed and start Phase 1 (scaffold).
