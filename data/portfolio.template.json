@@ -1,6 +1,6 @@
 {
   "about": {
-    "name": "Your Name",
+    "name": "Muthuraman Sivakumar",
     "welcome": "Welcome!",
     "sections": [
       {
@@ -18,7 +18,7 @@
         ]
       }
     ],
-    "closing": "Thanks for visiting, and I hope you find your time here meaningful!",
+    "closing": "Thanks for visiting!",
     "imageUrl": ""
   },
   "work": {
