@@ -164,6 +164,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** title the site "Muthuraman Sivakumar", shorten the closing line to "Thanks for visiting!", rename the "About Me" page to "About", and rename the "Who am I?" section to "About Myself".
 - **Why:** *(add your note)*
 
+### 33. Rename the first section
+- **Decision:** change the "About Myself" heading to "Brief Intro".
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
