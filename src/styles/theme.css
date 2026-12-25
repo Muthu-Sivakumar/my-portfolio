@@ -144,10 +144,12 @@ html {
 
 .about__image {
   justify-self: center;
-  width: 375px;
+  width: 320px;
   max-width: 100%;
-  aspect-ratio: 375 / 254;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  /* Crops the portrait photo mostly from the bottom, keeping the face. */
+  object-position: 50% 25%;
   border: 3px solid var(--color-border);
 }
 

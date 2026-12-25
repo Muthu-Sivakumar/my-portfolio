@@ -172,6 +172,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** write my own intro, rename the sections to "Myself" and "Portfolio", and describe my work under "Portfolio" with a "here" link to My Work.
 - **Why:** *(add your note)*
 
+### 35. About photo
+- **Decision:** use the outdoor photo, in a 320 x 320 box, after comparing two photos and several box sizes on [experimental.html](experimental.html).
+- **Why:** I prefer the outdoor image.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
