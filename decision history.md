@@ -188,6 +188,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** keep the text on the left and the photo on the right, after comparing with the two swapped.
 - **Why:** *(add your note)*
 
+### 39. Site title
+- **Decision:** change the title to "Muthuraman Sivakumar's Full-Stack Portfolio", in the page header and the browser tab.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

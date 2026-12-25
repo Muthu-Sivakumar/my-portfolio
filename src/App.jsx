@@ -9,7 +9,7 @@ function Frame({ children }) {
   return (
     <div className="frame">
       <header className="header">
-        <h1>{data.about.name}</h1>
+        <h1>{data.about.siteTitle}</h1>
       </header>
       <Navbar />
       <main className="page">{children}</main>
