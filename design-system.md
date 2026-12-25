@@ -6,7 +6,7 @@ The master style record. Every page loop reads this first. The values live in [s
 
 | Use | Value |
 |---|---|
-| Page background | [lavender tile](public/images/background-tile-lavender.png) (100x100, repeated), faded by washes of 65% and 15% of `#ab9db1` (about 70% together) |
+| Page background | [lavender tile](public/images/background-tile-lavender.png) (100x100, repeated), faded by a 67.5% wash of `#ab9db1` |
 | Content frame | `#f4f0f6` (pale lavender) |
 | Navbar | `#cdbfd6` (lilac) |
 | Text and borders | `#231a2b` (deep plum) |

@@ -154,6 +154,11 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Why:** *(add your note)*
 - **Replaces:** decision 29.
 
+### 31. Set the wash to 67.5%
+- **Decision:** make the total coverage 67.5%, and compare it with 65% on [experimental.html](experimental.html).
+- **Why:** *(add your note)*
+- **Replaces:** decision 30.
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

@@ -5,11 +5,9 @@
   --color-navbar: #cdbfd6;
   --color-text: #231a2b;
   --color-border: #231a2b;
-  /* Washes of 65% and 15% of the background color (about 70% together)
-     fade the tile, to reduce eye strain. */
+  /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
   --background-image:
-    linear-gradient(rgb(171 157 177 / 0.65), rgb(171 157 177 / 0.65)),
-    linear-gradient(rgb(171 157 177 / 0.15), rgb(171 157 177 / 0.15)),
+    linear-gradient(rgb(171 157 177 / 0.675), rgb(171 157 177 / 0.675)),
     url("/images/background-tile-lavender.png");
 
   --font-body: "Times New Roman", Times, serif;
