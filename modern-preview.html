@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Modern draft (live preview)</title>
     <!-- Dev-only: shows the live site with designs/modern-about.css on top.
-         The production build does not include this file. -->
+         Add ?font=1 to ?font=8 to try a font pairing (see experimental.html);
+         the font files are in experiments/fonts/. The production build does
+         not include this file. -->
     <style>
       html,
       body {
@@ -22,15 +24,48 @@
     </style>
   </head>
   <body>
-    <iframe src="./" title="Modern draft of the site"></iframe>
+    <iframe title="Modern draft of the site"></iframe>
     <script>
-      const frame = document.querySelector("iframe");
-      frame.onload = () => {
-        const link = frame.contentDocument.createElement("link");
-        link.rel = "stylesheet";
-        link.href = "/designs/modern-about.css";
-        frame.contentDocument.head.append(link);
+      // [heading font, body font, heading weight]
+      const FONTS = {
+        1: ["Space Grotesk", "Space Grotesk", 700],
+        2: ["Bricolage Grotesque", "Figtree", 800],
+        3: ["Sora", "Sora", 700],
+        4: ["Outfit", "Outfit", 700],
+        5: ["Fraunces", "Manrope", 700],
+        6: ["Instrument Serif", "Instrument Sans", 400],
+        7: ["Syne", "DM Sans", 700],
+        8: ["JetBrains Mono", "IBM Plex Sans", 700],
       };
+
+      const frame = document.querySelector("iframe");
+
+      function addStyles() {
+        const doc = frame.contentDocument;
+        const add = (tag, props) => doc.head.append(Object.assign(doc.createElement(tag), props));
+        add("link", { rel: "stylesheet", href: "/designs/modern-about.css" });
+
+        const choice = FONTS[new URLSearchParams(location.search).get("font")];
+        if (!choice) return;
+        const [heading, body, weight] = choice;
+        add("link", { rel: "stylesheet", href: "/experiments/fonts/fonts.css" });
+        add("style", {
+          textContent: `
+            /* No fade on the nav pill, so screenshots never catch it halfway. */
+            .navbar__link { transition: none; }
+            :root { --font-body: "${body}", sans-serif; }
+            .header h1, .page .about__welcome {
+              font-family: "${heading}", sans-serif;
+              font-weight: ${weight};
+            }
+            /* A single-weight serif is light and small, so it is set larger. */
+            ${weight === 400 ? ".header h1, .page .about__welcome { zoom: 1.25; letter-spacing: -0.01em; }" : ""}
+          `,
+        });
+      }
+
+      frame.onload = addStyles;
+      frame.src = "./";
     </script>
   </body>
 </html>

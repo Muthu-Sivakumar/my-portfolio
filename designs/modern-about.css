@@ -165,3 +165,62 @@
     padding: 28px 24px 36px;
   }
 }
+
+/* Wide windows: everything grows together. --u is 1px in a 1280x720 window or
+   smaller, so half-screen sizes are unchanged, and grows with the window up to
+   1.6px, limited by whichever of width or height runs out first. */
+@media (min-width: 901px) {
+  :root {
+    --u: clamp(1px, min(0.078125vw, 0.1389vh), 1.6px);
+    --radius: calc(20 * var(--u));
+  }
+
+  .stage {
+    width: min(100%, calc(1044 * var(--u)));
+  }
+
+  .header {
+    padding: calc(22 * var(--u)) 0 calc(22 * var(--u)) calc(48 * var(--u));
+  }
+
+  .header h1 {
+    font-size: calc(18 * var(--u));
+  }
+
+  .navbar {
+    gap: calc(6 * var(--u));
+    padding-right: calc(48 * var(--u));
+  }
+
+  .navbar__link {
+    padding: calc(9 * var(--u)) calc(18 * var(--u));
+    font-size: calc(14 * var(--u));
+  }
+
+  .page {
+    padding: calc(40 * var(--u)) calc(48 * var(--u)) calc(56 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+
+  .about__split {
+    gap: calc(56 * var(--u));
+  }
+
+  .about__text {
+    gap: calc(28 * var(--u));
+  }
+
+  .page .about__welcome {
+    margin-bottom: calc(4 * var(--u));
+    font-size: calc(52 * var(--u));
+  }
+
+  .about__heading {
+    margin-bottom: calc(8 * var(--u));
+    font-size: calc(12 * var(--u));
+  }
+
+  .about__image {
+    width: calc(420 * var(--u));
+  }
+}
