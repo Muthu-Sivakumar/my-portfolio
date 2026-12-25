@@ -18,7 +18,7 @@ The master style record. Every page loop reads this first. The values live in [s
 
 ## Layout
 
-- One centered frame, up to 1044px wide, with a 1px black border.
+- One centered frame, up to 1044px wide, with a 1px black border. It is centered on the screen both ways.
 - Inside the frame: title header, navbar, then page content.
 - Navbar: equal-width cells divided by 1px lines. The current page is bold.
 - Section headings: bold, italic, underlined.

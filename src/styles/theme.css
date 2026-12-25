@@ -21,9 +21,16 @@ body {
   background: var(--color-background);
 }
 
+/* Centers the frame on the screen. margin: auto keeps the top reachable
+   when a page is taller than the window. */
+#root {
+  display: flex;
+  min-height: calc(100vh - 20px);
+}
+
 .frame {
   width: min(100%, 1044px);
-  margin: 0 auto;
+  margin: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
 }
