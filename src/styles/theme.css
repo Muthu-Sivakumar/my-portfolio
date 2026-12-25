@@ -21,16 +21,33 @@ body {
   background: var(--color-background);
 }
 
-/* Centers the frame on the screen. margin: auto keeps the top reachable
-   when a page is taller than the window. */
+/* Centers the About Me frame on the screen. Every page starts at that
+   same top. margin: auto keeps the top reachable in a small window. */
+html {
+  scrollbar-gutter: stable;
+}
+
 #root {
   display: flex;
   min-height: calc(100vh - 20px);
 }
 
-.frame {
+.stage {
+  position: relative;
   width: min(100%, 1044px);
   margin: auto;
+}
+
+.stage__sizer {
+  visibility: hidden;
+}
+
+.stage__current {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.frame {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
 }
