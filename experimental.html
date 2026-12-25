@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frontend experiments</title>
+    <!-- Dev-only: open /experimental.html while "npm run dev" is running.
+         The production build does not include this file or experiments/.
+         Add each new experiment as its own <section>, newest first. -->
+    <style>
+      body {
+        margin: 0 auto;
+        padding: 16px;
+        max-width: 1840px;
+        font-family: system-ui, sans-serif;
+        background: #555;
+        color: #fff;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      a {
+        color: #fff;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Frontend experiments</h1>
+    <p>Color palettes and full designs are compared live on <a href="palettes.html">palettes.html</a>.</p>
+
+    <section>
+      <h2>1. Text size and line spacing (eye strain)</h2>
+      <p>
+        Left: 13px text, 1.25 spacing (current). Right: 16px text, 1.5 spacing.
+        Screenshot taken 2026-12-25 at 1200x800. Status: not decided.
+      </p>
+      <a href="experiments/text-size-and-spacing.png">
+        <img src="experiments/text-size-and-spacing.png" alt="About Me page with 13px text beside the same page with 16px text and wider line spacing" />
+      </a>
+    </section>
+  </body>
+</html>
