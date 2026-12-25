@@ -1,10 +1,11 @@
 /* Shared theme. Values are recorded in design-system.md. */
 :root {
-  --color-background: #c8a87a;
-  --color-surface: #e2c1a5;
-  --color-navbar: #c96f4e;
-  --color-text: #000000;
-  --color-border: #000000;
+  --color-background: #ab9db1;
+  --color-surface: #f4f0f6;
+  --color-navbar: #cdbfd6;
+  --color-text: #231a2b;
+  --color-border: #231a2b;
+  --background-image: url("/images/background-tile-lavender.png");
 
   --font-body: "Times New Roman", Times, serif;
 }
@@ -19,6 +20,8 @@ body {
   font-family: var(--font-body);
   color: var(--color-text);
   background: var(--color-background);
+  /* Repeated as tiles over the background color. */
+  background-image: var(--background-image);
 }
 
 /* Centers the About Me frame on the screen. Every page starts at that

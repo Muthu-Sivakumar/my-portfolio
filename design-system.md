@@ -6,10 +6,12 @@ The master style record. Every page loop reads this first. The values live in [s
 
 | Use | Value |
 |---|---|
-| Page background | `#c8a87a` (tan) |
-| Content frame | `#e2c1a5` (peach) |
-| Navbar | `#c96f4e` (terracotta) |
-| Text and borders | `#000000` |
+| Page background | [lavender tile](public/images/background-tile-lavender.png) (100x100, repeated) over `#ab9db1` |
+| Content frame | `#f4f0f6` (pale lavender) |
+| Navbar | `#cdbfd6` (lilac) |
+| Text and borders | `#231a2b` (deep plum) |
+
+The palette is "E: Lavender", chosen from the comparison page ([palettes.html](palettes.html)).
 
 ## Fonts
 
@@ -18,11 +20,11 @@ The master style record. Every page loop reads this first. The values live in [s
 
 ## Layout
 
-- One centered frame, up to 1044px wide, with a 1px black border. It is centered horizontally. About Me is centered vertically, and every other page starts at the same top position.
+- One centered frame, up to 1044px wide, with a 1px border. It is centered horizontally. About Me is centered vertically, and every other page starts at the same top position.
 - Inside the frame: title header, navbar, then page content.
 - Navbar: equal-width cells divided by 1px lines. The current page is bold.
 - Section headings: bold, italic, underlined.
-- Images: 3px black border.
+- Images: 3px border. The About image is 375px wide (ratio 375 / 254).
 - Closing line: centered, bold, underlined.
 
 ## Not decided yet

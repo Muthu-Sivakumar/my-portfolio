@@ -82,7 +82,8 @@ A running log of the decisions made while building this portfolio, oldest first.
 
 - **HashRouter:** page links look like `/#/work`, so they keep working on GitHub Pages.
 - **Vite `base: "./"`:** asset paths work on a github.io project page.
-- **Placeholder theme colors** in `src/styles/theme.css`, to be replaced.
+- **Placeholder theme colors** in `src/styles/theme.css`, to be replaced. *(Replaced by decision 25.)*
+- **Lavender's colors:** I gave the tile. Claude picked the frame, navbar, and text colors to go with it.
 
 ### 16. Scaffold complete
 - **Decision:** merge `task/1-scaffold` into `main` and create the three page branches.
@@ -95,9 +96,47 @@ A running log of the decisions made while building this portfolio, oldest first.
 - **Why:** *(add your note)*
 - **Replaces:** the single hero paragraph layout in [spec.md](spec.md).
 
+### 18. Wider, centered layout
+- **Decision:** make the content box 50% wider on all pages and center it in the middle of the screen.
+- **Why:** *(add your note)*
+
+### 19. Every page starts at the same top
+- **Decision:** "My Work" and "Contact" start at the same position as the top of the "About Me" box.
+- **Why:** *(add your note)*
+
+### 20. About Me layout refinements
+- **Decision:** raise the image to match the "Who am I?" section, remove the "How I Started" section, center the image on the two text sections, and make the image larger.
+- **Why:** *(add your note)*
+
+## 2026-12-25 (Look and feel experiment)
+
+Options were compared side by side on [palettes.html](palettes.html).
+
+### 21. Compare before choosing
+- **Decision:** view the same page in several color palettes side by side.
+- **Why:** to see what works best for the portfolio.
+
+### 22. Narrow the first palettes
+- **Decision:** try a tiled background image on option D (Clean slate), and remove options B (Forest sage) and C (Night sky).
+- **Why:** *(add your note)*
+
+### 23. Try lavender and mauve
+- **Decision:** add option E with a lavender tile, and option F with a plain `#c2b6c2` background.
+- **Why:** *(add your note)*
+
+### 24. Try "modern" designs
+- **Decision:** ask for four designs with free choice of colors and elements: G (Minimal), H (Midnight glass), I (Soft bento), and J (Neo-brutalist).
+- **Why:** *(add your note)*
+
+### 25. Choose option E: Lavender
+- **Decision:** move forward with the lavender tile and its matching colors, recorded in [design-system.md](design-system.md). The layout stays as it was.
+- **Why:** *(add your note)*
+- **Replaces:** the tan and terracotta colors used for the first About Me layout.
+
 ## Still pending
 
-- Start the page loops.
+- Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
+- "My Work" and "Contact" page loops.
 
 ## Entry template
 
