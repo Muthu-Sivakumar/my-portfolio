@@ -106,11 +106,11 @@ html {
   margin-bottom: 24px;
 }
 
-.about__section--split {
+.about__split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: center;
+  align-items: start;
 }
 
 .about__heading {
@@ -141,7 +141,7 @@ html {
 }
 
 @media (max-width: 560px) {
-  .about__section--split {
+  .about__split {
     grid-template-columns: 1fr;
   }
 }
