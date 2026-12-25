@@ -1,16 +1,39 @@
 /* Shared theme. Values are recorded in design-system.md. */
+
+/* Outfit, hosted with the site (license: public/fonts/outfit-OFL.txt). */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/outfit.woff2") format("woff2");
+}
+
 :root {
   --color-background: #ab9db1;
   --color-surface: #f4f0f6;
   --color-navbar: #cdbfd6;
   --color-text: #231a2b;
-  --color-border: #231a2b;
+  --color-muted: #6b5a78;
   /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
   --background-image:
     linear-gradient(rgb(171 157 177 / 0.675), rgb(171 157 177 / 0.675)),
     url("/images/background-tile-lavender.png");
 
-  --font-body: "Times New Roman", Times, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+
+  /* The size unit for the layout. See the wide-window rule below. */
+  --u: 1px;
+  --radius: calc(20 * var(--u));
+}
+
+/* Wide windows: everything grows together. --u stays 1px up to a 1280x720
+   window and grows with the window up to 1.6px, limited by whichever of width
+   or height runs out first. */
+@media (min-width: 901px) {
+  :root {
+    --u: clamp(1px, min(0.078125vw, 0.1389vh), 1.6px);
+  }
 }
 
 * {
@@ -40,7 +63,7 @@ html {
 
 .stage {
   position: relative;
-  width: min(100%, 1044px);
+  width: min(100%, calc(1044 * var(--u)));
   margin: auto;
 }
 
@@ -53,145 +76,169 @@ html {
   inset: 0 0 auto 0;
 }
 
+/* A soft card: title and navbar share the top row, the page sits below. */
 .frame {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgb(35 26 43 / 0.22);
+  overflow: hidden;
 }
 
+/* The title is a small wordmark. */
 .header {
-  text-align: center;
-  padding: 24px 16px;
-  border-bottom: 1px solid var(--color-border);
+  padding: calc(22 * var(--u)) 0 calc(22 * var(--u)) calc(48 * var(--u));
 }
 
 .header h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
+/* Pill links; the current page is filled with the text color. */
 .navbar {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  background: var(--color-navbar);
-  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  gap: calc(6 * var(--u));
+  padding-right: calc(48 * var(--u));
 }
 
 .navbar__link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 49px;
-  font-size: 14px;
+  padding: calc(9 * var(--u)) calc(18 * var(--u));
+  border-radius: 999px;
+  font-size: calc(14 * var(--u));
+  font-weight: 500;
   color: var(--color-text);
   text-decoration: none;
+  transition: background-color 0.15s;
 }
 
-.navbar__link + .navbar__link {
-  border-left: 1px solid var(--color-border);
+.navbar__link:hover {
+  background: var(--color-navbar);
 }
 
-.navbar__link:hover,
 .navbar__link.active {
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--color-surface);
+  background: var(--color-text);
 }
 
 .page {
-  padding: 35px 35px 24px;
-  font-size: 16px;
-  line-height: 1.5;
+  grid-column: 1 / -1;
+  padding: calc(40 * var(--u)) calc(48 * var(--u)) calc(56 * var(--u));
+  font-size: calc(17 * var(--u));
+  line-height: 1.65;
+  border-top: 1px solid rgb(35 26 43 / 0.1);
 }
 
 .page h2 {
   margin: 0 0 16px;
   text-align: center;
-  font-size: 26px;
+  font-size: calc(26 * var(--u));
 }
 
 /* Links in page text use the text color and stay underlined. */
 .page a {
   color: var(--color-text);
-  font-weight: 700;
+  font-weight: 600;
+  text-decoration-color: var(--color-background);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-.about__section {
-  margin-bottom: 24px;
+.page a:hover {
+  text-decoration-color: var(--color-text);
 }
 
-.about__split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-/* The text column is as tall as the image: the welcome heading, then two equal
-   rows for the sections. It sits 6px lower than the top of the image. */
-.about__text {
-  display: grid;
-  grid-template-rows: auto 1fr 1fr;
-  transform: translateY(6px);
-}
-
-/* Moves only the heading down; the sections stay where they are. */
-.about__welcome {
-  position: relative;
-  top: 6px;
-}
-
-.about__text .about__section,
-.about__text .about__section p:last-child {
-  margin-bottom: 0;
-}
-
-/* Keeps the sections apart when the text fills its space, as when stacked.
-   first-of-type, not first-child: the welcome heading is the first child. */
-.about__text .about__section:first-of-type {
-  /* Side by side, rests at the bottom of its row, close to the next section. */
-  align-self: end;
-  padding-bottom: 30px;
-}
-
+/* Section names are small labels above the text. */
 .about__heading {
-  margin: 0 0 12px;
-  font-size: 16px;
-  font-style: italic;
-  text-decoration: underline;
+  margin: 0 0 calc(8 * var(--u));
+  font-size: calc(12 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.about__section p {
+  margin: 0;
 }
 
 .about__highlight {
   font-weight: 700;
 }
 
+/* Text beside the photo, centered against its height. */
+.about__split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: calc(56 * var(--u));
+  align-items: center;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+}
+
+/* A large, left-aligned greeting leads the page. */
+.page .about__welcome {
+  margin: 0 0 calc(4 * var(--u));
+  text-align: left;
+  font-size: calc(52 * var(--u));
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
 .about__image {
-  /* Against the right padding, so it is as far from the frame as the text. */
   justify-self: end;
-  align-self: start;
-  width: 400px;
+  width: calc(420 * var(--u));
   max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   /* Crops the portrait photo mostly from the bottom, keeping the face. */
   object-position: 50% 25%;
-  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(35 26 43 / 0.25);
 }
 
 /* Narrower windows are too tight for the text to sit beside the image. */
 @media (max-width: 900px) {
   .about__split {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-  .about__text {
-    grid-template-rows: auto;
-    transform: none;
-  }
-
-  .about__welcome {
-    top: 0;
+  .page .about__welcome {
+    font-size: 40px;
   }
 
   /* Stacked under the text, the image is centered. */
   .about__image {
     justify-self: center;
+  }
+}
+
+/* On phones the title sits above the navbar. */
+@media (max-width: 700px) {
+  .frame {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 22px 24px 12px;
+  }
+
+  .navbar {
+    padding: 0 18px 18px;
+  }
+
+  .page {
+    padding: 28px 24px 36px;
   }
 }

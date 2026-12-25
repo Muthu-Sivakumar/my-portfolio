@@ -217,6 +217,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** move "Welcome!" down 6px (tried 10px first) beside the photo, leaving the sections in place.
 - **Why:** *(add your note)*
 
+### 46. Modern design with the Outfit font
+- **Decision:** replace the boxed, Times New Roman layout with the modern draft (rounded card, pill navbar, large left-aligned "Welcome!", small capital section labels, sizes that grow in wide windows), using font F4, Outfit, from [experimental.html](experimental.html). Replaces the layout choices in entries 43-45 and the earlier fonts and borders.
+- **Why:** the earlier version of the draft looked too generic without a distinct font. *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

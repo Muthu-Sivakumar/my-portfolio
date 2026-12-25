@@ -7,27 +7,29 @@ The master style record. Every page loop reads this first. The values live in [s
 | Use | Value |
 |---|---|
 | Page background | [lavender tile](public/images/background-tile-lavender.png) (100x100, repeated), faded by a 67.5% wash of `#ab9db1` |
-| Content frame | `#f4f0f6` (pale lavender) |
-| Navbar | `#cdbfd6` (lilac) |
-| Text and borders | `#231a2b` (deep plum) |
+| Content card | `#f4f0f6` (pale lavender) |
+| Navbar hover | `#cdbfd6` (lilac) |
+| Text and current nav pill | `#231a2b` (deep plum) |
+| Section labels | `#6b5a78` (muted plum) |
 
 The palette is "E: Lavender", chosen from the comparison page ([palettes.html](palettes.html)).
 
 ## Fonts
 
-- Times New Roman, serif, everywhere.
-- Site title 36px, page title 26px, body and section headings 16px, navbar 14px.
-- Body line spacing 1.5.
+- Outfit everywhere, hosted with the site ([public/fonts/outfit.woff2](public/fonts/outfit.woff2), SIL Open Font License).
+- Sizes: "Welcome!" 52px (40px when stacked), page title 26px, body 17px, site title 18px, navbar 14px, section labels 12px.
+- Body line spacing 1.65.
 
 ## Layout
 
-- One centered frame, up to 1044px wide, with a 1px border. It is centered horizontally. About Me is centered vertically, and every other page starts at the same top position.
-- Inside the frame: title header, navbar, then page content.
-- Navbar: equal-width cells divided by 1px lines. The current page is bold.
-- Section headings: bold, italic, underlined.
-- Images: 3px border. The About image is 400 x 400px, 35px from the right edge of the frame, matching the text on the left.
-- About text beside the image: "Welcome!" centered at the top of the text column, then the sections in two equal rows, all 6px below the top of the image, with "Welcome!" a further 6px down when beside the image. "Myself" rests at the bottom of its row, 30px above "Portfolio" (the same gap as when stacked). Below 900px wide, the image stacks under the text.
-- 35px of space between the navbar and the page content.
+- One centered card, up to 1044px wide, with 20px rounded corners and a soft shadow, no border. About is centered vertically, and every other page starts at the same top position.
+- Wide windows: sizes above 1280x720 grow together, up to 1.6 times.
+- Top row: the site title on the left and the navbar on the right. A faint line separates it from the page. Up to 700px wide, the navbar sits below the title.
+- Navbar: pill links. The current page is filled with the text color; hover is lilac.
+- Section labels: small, bold, spaced capitals in muted plum `#6b5a78`.
+- Links: bold, underlined in the background color, darkening on hover.
+- About image: 420px square, rounded corners, soft shadow, no border.
+- About text sits left of the image, centered against its height: "Welcome!" left-aligned, then the two sections 28px apart. Up to 900px wide, the image stacks under the text.
 
 ## Not decided yet
 
