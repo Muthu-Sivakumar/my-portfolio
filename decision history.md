@@ -176,6 +176,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** use the outdoor photo, in a 320 x 320 box, after comparing two photos and several box sizes on [experimental.html](experimental.html).
 - **Why:** I prefer the outdoor image.
 
+### 36. Equal side margins
+- **Decision:** move the About photo so its margin to the box matches the text's margin on the left.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

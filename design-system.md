@@ -25,7 +25,7 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 - Inside the frame: title header, navbar, then page content.
 - Navbar: equal-width cells divided by 1px lines. The current page is bold.
 - Section headings: bold, italic, underlined.
-- Images: 3px border. The About image is 320 x 320px.
+- Images: 3px border. The About image is 320 x 320px, 35px from the right edge of the frame, matching the text on the left.
 - Closing line: centered, bold, underlined.
 
 ## Not decided yet

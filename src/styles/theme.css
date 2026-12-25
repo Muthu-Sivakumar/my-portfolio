@@ -143,7 +143,8 @@ html {
 }
 
 .about__image {
-  justify-self: center;
+  /* Against the right padding, so it is as far from the frame as the text. */
+  justify-self: end;
   width: 320px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
@@ -163,5 +164,10 @@ html {
 @media (max-width: 560px) {
   .about__split {
     grid-template-columns: 1fr;
+  }
+
+  /* Stacked under the text, the image is centered. */
+  .about__image {
+    justify-self: center;
   }
 }
