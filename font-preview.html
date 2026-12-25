@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Font preview (live)</title>
-    <!-- Dev-only: shows the live site in another font. Use ?font=1 to ?font=8, or 2b, and ?size= for the body text size
+    <!-- Dev-only: shows the live site in another font. Use ?font=1 to ?font=8, or 2b, ?size= for the body text size and ?space=1
+         for more room around everything
          (see experimental.html); the font files are in experiments/fonts/.
          The production build does not include this file. -->
     <style>
@@ -38,6 +39,30 @@
         8: ["JetBrains Mono", "IBM Plex Sans", 700],
       };
 
+      const SPACIOUS = `
+        .stage { width: min(100%, 1140px); }
+        .header { padding: 40px 24px; }
+        .navbar__link { min-height: 62px; }
+        .page { padding: 56px 56px 48px; line-height: 1.65; }
+        .about__split { gap: 56px; }
+        .page .about__welcome { margin-bottom: 32px; }
+        .about__heading { margin-bottom: 18px; }
+        .about__text .about__section:first-of-type { padding-bottom: 44px; }
+        .about__image { width: 460px; }
+        /* With this much room, side by side needs a wider window. */
+        @media (max-width: 1000px) {
+          .about__split { grid-template-columns: 1fr; }
+          .about__text { grid-template-rows: auto; transform: none; }
+          .page .about__welcome { top: 0; }
+          .about__image { justify-self: center; }
+        }
+        @media (max-width: 900px) {
+          .header { padding: 32px 20px; }
+          .page { padding: 40px 32px; }
+          .about__split { gap: 40px; }
+        }
+      `;
+
       const frame = document.querySelector("iframe");
 
       frame.onload = () => {
@@ -47,6 +72,9 @@
         // ?size=18 sets the body text size in pixels (the site uses 16).
         const size = Number(params.get("size"));
         if (size) add("style", { textContent: `.page { font-size: ${size}px; }` });
+
+        // ?space=1 adds more room around everything.
+        if (params.get("space")) add("style", { textContent: SPACIOUS });
 
         const choice = FONTS[params.get("font")];
         if (!choice) return;
