@@ -132,9 +132,9 @@ html {
 
 .about__image {
   justify-self: center;
-  width: 250px;
+  width: 375px;
   max-width: 100%;
-  height: 169px;
+  aspect-ratio: 375 / 254;
   object-fit: cover;
   border: 3px solid var(--color-border);
 }
