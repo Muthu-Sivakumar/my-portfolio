@@ -1,7 +1,7 @@
 export default function Contact() {
   return (
-    <section className="box">
-      <h1>Contact</h1>
+    <section>
+      <h2>Contact</h2>
       <p>Placeholder. Contact details are added in Phase 4.</p>
     </section>
   );

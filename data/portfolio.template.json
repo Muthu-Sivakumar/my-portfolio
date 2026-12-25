@@ -1,8 +1,32 @@
 {
   "about": {
     "name": "Your Name",
-    "heroParagraph": "A brief paragraph about who you are, what you do, and the kind of collaborator you are. Keep it short enough to fit on one screen.",
-    "imageUrl": "/images/profile.jpg"
+    "welcome": "Welcome!",
+    "sections": [
+      {
+        "heading": "Who am I?",
+        "paragraphs": [
+          "A short introduction: your name, what you study or do, and the kind of work you care about. This site is split between the projects you have built and how people can reach you."
+        ]
+      },
+      {
+        "heading": "What I Do",
+        "showImage": true,
+        "paragraphs": [
+          "Describe the work you do in plain language. Mention the areas you focus on, such as frontend, backend, or research, and the tools you use most.",
+          "Describe what kind of collaborator you are: how you communicate, how you approach problems, and what teammates can expect from you."
+        ]
+      },
+      {
+        "heading": "How I Started",
+        "paragraphs": [
+          "A few sentences on how you got into this field and what keeps you interested in it."
+        ],
+        "highlight": "Take a look at My Work to see what I have built!"
+      }
+    ],
+    "closing": "Thanks for visiting, and I hope you find your time here meaningful!",
+    "imageUrl": ""
   },
   "work": {
     "fullStack": [

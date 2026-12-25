@@ -88,6 +88,13 @@ A running log of the decisions made while building this portfolio, oldest first.
 - **Decision:** merge `task/1-scaffold` into `main` and create the three page branches.
 - **Why:** *(add your note)*
 
+## 2026-12-25 (About Me loop)
+
+### 17. About Me follows a screenshot
+- **Decision:** lay out About Me like the screenshot I provided (framed column, title header, boxed navbar, sections, image beside one section), with the image left blank for now.
+- **Why:** *(add your note)*
+- **Replaces:** the single hero paragraph layout in [spec.md](spec.md).
+
 ## Still pending
 
 - Start the page loops.

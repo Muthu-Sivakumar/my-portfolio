@@ -26,10 +26,20 @@ const cardChecks = {
   writeupUrl: isHttpUrl,
 };
 
-test("about section has name, hero paragraph, and image", () => {
-  for (const field of ["name", "heroParagraph", "imageUrl"]) {
+test("about section has name, welcome, sections, and closing", () => {
+  for (const field of ["name", "welcome", "closing"]) {
     assert.ok(isNonEmptyString(data.about?.[field]), `about.${field} is missing or empty`);
   }
+  // May be empty while the image is still a blank space.
+  assert.equal(typeof data.about?.imageUrl, "string", "about.imageUrl must be a string");
+  assert.ok(data.about?.sections?.length > 0, "about.sections is missing or empty");
+  data.about.sections.forEach((section, i) => {
+    assert.ok(isNonEmptyString(section.heading), `about.sections[${i}].heading is missing`);
+    assert.ok(
+      section.paragraphs?.length > 0 && section.paragraphs.every(isNonEmptyString),
+      `about.sections[${i}].paragraphs is missing or empty`,
+    );
+  });
 });
 
 test("contact section has email, LinkedIn, GitHub, and X", () => {

@@ -1,14 +1,12 @@
-/* Theme colors. Replace these placeholder values with your own palette.
-   Every page uses the same background and navbar. */
+/* Shared theme. Values are recorded in design-system.md. */
 :root {
-  --color-background: #f5f1e8;
-  --color-surface: #ffffff;
-  --color-navbar: #1f2a44;
-  --color-navbar-text: #ffffff;
-  --color-text: #1a1a1a;
-  --color-accent: #c0392b;
+  --color-background: #c8a87a;
+  --color-surface: #e2c1a5;
+  --color-navbar: #c96f4e;
+  --color-text: #000000;
+  --color-border: #000000;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Times New Roman", Times, serif;
 }
 
 * {
@@ -17,47 +15,109 @@
 
 body {
   margin: 0;
+  padding: 10px;
   font-family: var(--font-body);
   color: var(--color-text);
   background: var(--color-background);
 }
 
-.site {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+.frame {
+  width: min(100%, 696px);
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.header {
+  text-align: center;
+  padding: 24px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 36px;
 }
 
 .navbar {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  padding: 1rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   background: var(--color-navbar);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .navbar__link {
-  color: var(--color-navbar-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  font-size: 12px;
+  color: var(--color-text);
   text-decoration: none;
-  font-weight: 600;
-  padding-bottom: 0.25rem;
-  border-bottom: 2px solid transparent;
 }
 
+.navbar__link + .navbar__link {
+  border-left: 1px solid var(--color-border);
+}
+
+.navbar__link:hover,
 .navbar__link.active {
-  border-bottom-color: var(--color-accent);
+  font-weight: 700;
 }
 
 .page {
-  flex: 1;
-  display: flex;
-  padding: 2rem 1rem;
+  padding: 16px 35px 24px;
+  font-size: 13px;
+  line-height: 1.25;
 }
 
-.box {
-  margin: auto;
-  width: min(100%, 960px);
-  padding: 2rem;
-  background: var(--color-surface);
-  border-radius: 12px;
+.page h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 26px;
+}
+
+.about__section {
+  margin-bottom: 24px;
+}
+
+.about__section--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.about__heading {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.about__highlight {
+  font-weight: 700;
+}
+
+.about__image {
+  justify-self: center;
+  width: 250px;
+  max-width: 100%;
+  height: 169px;
+  object-fit: cover;
+  border: 3px solid var(--color-border);
+}
+
+.about__closing {
+  margin: 32px 0 0;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .about__section--split {
+    grid-template-columns: 1fr;
+  }
 }
