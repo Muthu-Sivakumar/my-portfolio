@@ -137,8 +137,9 @@ html {
   margin-bottom: 0;
 }
 
-/* Keeps the sections apart if the text ever fills its half. */
-.about__text .about__section:first-child {
+/* Keeps the sections apart when the text fills its space, as when stacked.
+   first-of-type, not first-child: the welcome heading is the first child. */
+.about__text .about__section:first-of-type {
   padding-bottom: 24px;
 }
 
