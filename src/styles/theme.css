@@ -110,7 +110,13 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: center;
+}
+
+/* No trailing space in the text column, so the image centers on the text. */
+.about__split .about__section:last-child,
+.about__split .about__section:last-child p:last-child {
+  margin-bottom: 0;
 }
 
 .about__heading {
