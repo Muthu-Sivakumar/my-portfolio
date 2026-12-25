@@ -119,7 +119,11 @@
           color: var(--color-surface);
           background: var(--color-text);
         }
-        .page { grid-column: 1 / -1; border-top: 1px solid rgb(35 26 43 / 0.15); }
+        .page {
+          grid-column: 1 / -1;
+          /* A black line under the purple strip; a faint one under the light strip. */
+          border-top: 1px solid ${color === "--color-navbar" ? "var(--color-border)" : "rgb(35 26 43 / 0.15)"};
+        }
         /* On phones the title sits above the navbar. */
         @media (max-width: 700px) {
           .frame { grid-template-columns: 1fr; }
