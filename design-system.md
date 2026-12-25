@@ -26,7 +26,8 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 - Navbar: equal-width cells divided by 1px lines. The current page is bold.
 - Section headings: bold, italic, underlined.
 - Images: 3px border. The About image is 400 x 400px, 35px from the right edge of the frame, matching the text on the left.
-- About text beside the image: two equal halves of the image's height, moved down 30px (7.5%). Below 900px wide, the image stacks under the text.
+- About text beside the image: "Welcome!" centered at the top of the text column, then the sections in two equal rows, all 6px below the top of the image. Below 900px wide, the image stacks under the text.
+- 35px of space between the navbar and the page content.
 
 ## Not decided yet
 

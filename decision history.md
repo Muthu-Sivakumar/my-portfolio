@@ -205,6 +205,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** remove "Hello!" from the start of the first paragraph.
 - **Why:** *(add your note)*
 
+### 43. Welcome heading in the text column
+- **Decision:** go with version 9 on [experimental.html](experimental.html): "Welcome!" centered in the left column, more space below the navbar, and the text 6px below the top of the photo.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

@@ -97,7 +97,7 @@ html {
 }
 
 .page {
-  padding: 16px 35px 24px;
+  padding: 35px 35px 24px;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -124,12 +124,12 @@ html {
   gap: 24px;
 }
 
-/* The text column is as tall as the image, in two equal halves. It sits 30px
-   (7.5% of the image) lower, because text level with the top looks too high. */
+/* The text column is as tall as the image: the welcome heading, then two equal
+   rows for the sections. It sits 6px lower than the top of the image. */
 .about__text {
   display: grid;
-  grid-template-rows: 1fr 1fr;
-  transform: translateY(30px);
+  grid-template-rows: auto 1fr 1fr;
+  transform: translateY(6px);
 }
 
 .about__text .about__section,

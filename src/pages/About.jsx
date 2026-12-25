@@ -37,11 +37,10 @@ export default function About() {
 
   return (
     <div className="about">
-      <h2 className="about__welcome">{welcome}</h2>
-
       {split > 0 && (
         <div className="about__split">
           <div className="about__text">
+            <h2 className="about__welcome">{welcome}</h2>
             {sections.slice(0, split).map((section) => (
               <Section key={section.heading} section={section} />
             ))}
