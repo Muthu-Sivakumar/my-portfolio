@@ -201,6 +201,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** remove "Thanks for visiting!" from the About page.
 - **Why:** *(add your note)*
 
+### 42. Shorter intro
+- **Decision:** remove "Hello!" from the start of the first paragraph.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
