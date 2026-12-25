@@ -135,7 +135,7 @@ html {
 /* Moves only the heading down; the sections stay where they are. */
 .about__welcome {
   position: relative;
-  top: 10px;
+  top: 6px;
 }
 
 .about__text .about__section,

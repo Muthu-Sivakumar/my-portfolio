@@ -214,7 +214,7 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Why:** *(add your note)*
 
 ### 45. Lower "Welcome!"
-- **Decision:** move "Welcome!" down 10px beside the photo, leaving the sections in place.
+- **Decision:** move "Welcome!" down 6px (tried 10px first) beside the photo, leaving the sections in place.
 - **Why:** *(add your note)*
 
 ## Still pending
