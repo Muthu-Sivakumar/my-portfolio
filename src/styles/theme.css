@@ -51,6 +51,8 @@ html {
 .stage__current {
   position: absolute;
   inset: 0 0 auto 0;
+  /* Keeps a gap under a page taller than the window. */
+  padding-bottom: 10px;
 }
 
 /* Title and navbar share the purple strip on top; the page sits below. */
@@ -86,6 +88,7 @@ html {
 }
 
 .navbar__link {
+  white-space: nowrap;
   padding: 10px 20px;
   border-radius: 999px;
   font-size: 16px;
@@ -190,6 +193,103 @@ html {
   border-radius: 28px;
 }
 
+/* My Work: cards wrap in centered rows under each section heading. */
+.work__section + .work__section {
+  margin-top: 40px;
+}
+
+.work__heading {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.work__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* Grows so the links in a row line up. */
+.card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  border: 3px solid var(--color-border);
+  border-radius: 28px;
+}
+
+.card__strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--color-navbar);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.card__dates {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page .card__description {
+  flex: 1;
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 18px;
+  list-style: none;
+  font-size: 14px;
+}
+
+.card__tags li {
+  padding: 2px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.card__link {
+  margin-top: 10px;
+}
+
 /* Narrower windows are too tight for the text to sit beside the image. */
 @media (max-width: 1000px) {
   .about__split {
@@ -221,7 +321,8 @@ html {
 /* On phones the title sits above the navbar. */
 @media (max-width: 700px) {
   .frame {
-    grid-template-columns: 1fr;
+    /* minmax lets the column shrink below a card's width. */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .header {

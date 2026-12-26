@@ -31,4 +31,7 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 
 ## Not decided yet
 
-- Card styles (My Work loop).
+- Card styles (My Work loop). First draft, awaiting review:
+  - 320px wide, 3px border, 28px rounded corners; rows wrap and are centered.
+  - Top strip lilac (`#cdbfd6`), image 4:3, description box white, tags as outlined pills.
+  - "Technical write-up" link below the card.
