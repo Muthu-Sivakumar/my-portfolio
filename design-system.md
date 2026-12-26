@@ -38,4 +38,4 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
   - Media 4:3, with a see-through circle holding the play or pause symbol. No other hover effect.
   - Description box white, up to six tags as outlined pills, centered, on two rows.
   - Below the card: dates, a filled "Live site" button, then "Source code" and "How I built it" links.
-  - Title 15px, status 12px, description 14px, tags 12px, dates 13px, links 14px.
+  - Title 15px, status 12px, description 14px, tags 12px (11px with tighter spacing up to 700px wide), dates 13px, links 14px.

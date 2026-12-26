@@ -422,4 +422,14 @@ html {
   .navbar {
     padding: 0 18px 18px;
   }
+  /* Tighter, so the tags still fit on two rows in a narrow card. */
+  .card__tags {
+    gap: 4px;
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+
+  .card__tags li {
+    padding: 1px 5px;
+  }
 }
