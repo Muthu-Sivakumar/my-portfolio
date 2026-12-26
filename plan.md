@@ -69,7 +69,7 @@ My portfolio/
    │                   ▲                                                   ▼                         │
    │                   ▼                                     Review on dev server + npm test         │
    │    ┌──────────────────────────────┐                                   ▼                         │
-   │    │ Step 4: My Work      ↻ loop  │                        Record theme changes in              │ adjust
+   │    │ Step 4: My Work      ↻ loop  │                       Record theme changes in               │ adjust
    │    └──────────────┬───────────────┘                            design-system.md                 │
    │                   ▲                                                   ▼                         │
    │                   ▼                                           Owner satisfied? ──── no ─────────┘
