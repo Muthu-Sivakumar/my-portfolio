@@ -59,7 +59,7 @@ My portfolio/
         ┌──────────────────────────────┐        How each page loop (steps 3–5) works. Each page goes
         │ design-system.md             │        from scaffold to final product in its own loop.
         │ (master style record)        │
-        └──────────────┬───────────────┘          ┌──────────────┐   either order,     ┌──────────────┐
+        └──────────────┬───────────────┘          ┌──────────────┐    either order,    ┌──────────────┐
                        │ read before a loop,      │ Structure &  │ ◄─ switch freely ─► │ Theme, color │
                        │ updated during it        │ proportions  │                     │ & feel       │
                        ▼                          └──────┬───────┘                     └──────┬───────┘
@@ -69,14 +69,15 @@ My portfolio/
    │                   ▲                                                   ▼                         │
    │                   ▼                                     Review on dev server + npm test         │
    │    ┌──────────────────────────────┐                                   ▼                         │
-   │    │ Step 4: My Work      ↻ loop  │                     Record theme changes in                 │ adjust
-   │    └──────────────┬───────────────┘                     design-system.md                        │
+   │    │ Step 4: My Work      ↻ loop  │                        Record theme changes in              │ adjust
+   │    └──────────────┬───────────────┘                            design-system.md                 │
    │                   ▲                                                   ▼                         │
    │                   ▼                                           Owner satisfied? ──── no ─────────┘
    │    ┌──────────────────────────────┐                                   │ yes
    └──► │ Step 5: Contact      ↻ loop  │                                   ▼
-        └──────────────┬───────────────┘                     Build + data test pass → merge to main
-                       │
+        └──────────────┬───────────────┘                         Build + data test pass
+                       |                                                   ▼
+                       │                                             merge to main
                        │                                                                     
                        │ all three pages approved
                        ▼
