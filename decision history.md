@@ -235,7 +235,6 @@ Options were compared side by side on [palettes.html](palettes.html).
 
 ## Still pending
 
-- Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.
 - "My Work" and "Contact" page loops.
 
 ## Entry template
