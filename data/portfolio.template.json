@@ -14,7 +14,7 @@
         "heading": "Portfolio",
         "showImage": true,
         "paragraphs": [
-          "This portfolio covers my full-stack experience. This includes a gaming platform I'm solo developing, contract work, and a personal blog site. Click [here](/work) to see more."
+          "This portfolio covers my full-stack experience. This includes a gaming platform I'm solo developing, an AI-engineered game, and a personal blog site. Click [here](/work) to see more."
         ]
       }
     ],
@@ -25,26 +25,44 @@
       {
         "id": "project-one",
         "title": "Project Title",
-        "dates": "2025 Jan - 2026 Mar",
+        "status": "live",
+        "dates": "2025 Jan - Present",
         "imageUrl": "images/work/project-one.png",
+        "videoUrl": "videos/work/placeholder.webm",
         "descriptionPhrase": "Short Phrase Here",
         "description": "One or two sentences in plain language describing what the project does and why it matters.",
-        "tags": ["Full-Stack", "User Platform"],
-        "writeupUrl": "https://github.com/your-username/project-one/blob/main/WRITEUP.md"
+        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "liveUrl": "https://example.com/project-one",
+        "sourceUrl": "https://github.com/your-username/project-one",
+        "writeupUrl": "https://example.com/project-one/how-i-built-it"
+      },
+      {
+        "id": "project-two",
+        "title": "Project Title",
+        "status": "in-progress",
+        "dates": "2025 Jun - Present",
+        "imageUrl": "images/work/project-two.png",
+        "videoUrl": "videos/work/placeholder.webm",
+        "descriptionPhrase": "Short Phrase Here",
+        "description": "One or two sentences in plain language describing what the project does and why it matters.",
+        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "sourceUrl": "https://github.com/your-username/project-two",
+        "writeupUrl": "https://example.com/project-two/how-i-built-it"
+      },
+      {
+        "id": "project-three",
+        "title": "Project Title",
+        "status": "completed",
+        "dates": "2024 Mar - 2025 Feb",
+        "imageUrl": "images/work/project-three.png",
+        "descriptionPhrase": "Short Phrase Here",
+        "description": "One or two sentences in plain language describing what the project does and why it matters.",
+        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "sourceUrl": "https://github.com/your-username/project-three",
+        "writeupUrl": "https://example.com/project-three/how-i-built-it"
       }
     ],
-    "research": [
-      {
-        "id": "research-one",
-        "title": "Research Title",
-        "dates": "2024 Mar - 2025 Feb",
-        "imageUrl": "images/work/research-one.png",
-        "descriptionPhrase": "Short Phrase Here",
-        "description": "One or two sentences in plain language describing the research question and the outcome.",
-        "tags": ["Research"],
-        "writeupUrl": "https://example.com/research-one-writeup"
-      }
-    ]
+    "research": []
   },
   "contact": {
     "email": "you@example.com",

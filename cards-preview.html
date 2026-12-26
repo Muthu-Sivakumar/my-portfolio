@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card row preview</title>
+    <!-- Dev-only: shows My Work with three cards per row. ?v=2 halves the cards; ?v=3 is in between; ?v=4 to ?v=6 widen the gap; ?v=7 and ?v=8 add space under the title; ?v=9 to ?v=11 fit the tags on two rows.
+         The production build does not include this file. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe title="My Work with three cards per row"></iframe>
+    <script>
+      // Extra styles for each version; version 1 has none.
+      const STYLES = {
+        // zoom scales the whole card: size, text, borders and corners.
+        2: ".card { zoom: 0.5; }",
+        // A card 25% narrower, with text shrunk by less than that.
+        3: `
+          .card { width: 240px; }
+          .card__body { border-radius: 22px; }
+          .card__strip { padding: 10px 11px; gap: 8px; }
+          .card__title { font-size: 15px; }
+          .card__dates { font-size: 11px; }
+          .page .card__description { padding: 11px 14px; font-size: 14px; line-height: 1.45; }
+          .card__tags { padding: 10px 14px; gap: 6px; font-size: 12px; }
+          .card__tags li { padding: 1px 9px; }
+          .card__link { font-size: 15px; }
+        `,
+        // The gap between cards in the first row: 32px on the site.
+        4: ".work__section:first-of-type .work__cards { gap: 48px; }",
+        5: ".work__section:first-of-type .work__cards { gap: 64px; }",
+        6: ".work__section:first-of-type .work__cards { gap: 80px; }",
+        // The space under the "My Work" title: 16px on the site.
+        7: ".work h2 { margin-bottom: 24px; }",
+        8: ".work h2 { margin-bottom: 32px; }",
+        // Ways to keep the tags to two rows.
+        9: ".card { width: 300px; } .card__tags { padding: 10px 12px; } .card__tags li { padding: 1px 7px; }",
+        10: ".card__tags li:nth-child(n + 5) { display: none; }",
+        11: `
+          .card__tags { padding: 10px; gap: 6px 4px; font-size: 10px; }
+          .card__tags li { padding: 1px 4px; }
+        `,
+      };
+      const version = new URLSearchParams(location.search).get("v");
+      const frame = document.querySelector("iframe");
+
+      frame.onload = () => {
+        const doc = frame.contentDocument;
+        // The tag experiments (9 to 11) also center the tags.
+        const centered = Number(version) >= 9 ? ".card__tags { justify-content: center; }" : "";
+        doc.head.append(Object.assign(doc.createElement("style"), { textContent: (STYLES[version] ?? "") + centered }));
+        // Repeats each section's card until the row has three, including
+        // after moving between pages.
+        const fill = () => {
+          for (const row of doc.querySelectorAll(".work__cards")) {
+            while (row.children.length > 0 && row.children.length < 3) {
+              const copy = row.firstElementChild.cloneNode(true);
+              // A copy loses the card's blank-box fallback for a missing image.
+              const img = copy.querySelector("img");
+              img?.addEventListener("error", () => {
+                img.replaceWith(Object.assign(doc.createElement("div"), { className: "card__image" }));
+              });
+              row.append(copy);
+            }
+          }
+        };
+        new MutationObserver(fill).observe(doc.body, { childList: true, subtree: true });
+        fill();
+      };
+      frame.src = "./#/work";
+    </script>
+  </body>
+</html>
