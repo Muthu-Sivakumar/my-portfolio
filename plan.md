@@ -48,9 +48,15 @@ My portfolio/
     create vite react app scaffold. ensure it runs locally.
                        │ merge to main
                        ▼
+        ┌──────────────────────────────┐
+        │ Step 2: GitHub Actions to    │
+        │ automate build on push       │
+        └──────────────┬───────────────┘
+                       │ merge to main
+                       ▼
 ═══ ITERATIVE ═════════════════════════════════════════════════════
 
-        ┌──────────────────────────────┐        How each page loop (steps 2–4) works. Each page goes
+        ┌──────────────────────────────┐        How each page loop (steps 3–5) works. Each page goes
         │ design-system.md             │        from scaffold to final product in its own loop.
         │ (master style record)        │
         └──────────────┬───────────────┘          ┌──────────────┐   either order,     ┌──────────────┐
@@ -58,17 +64,17 @@ My portfolio/
                        │ updated during it        │ proportions  │                     │ & feel       │
                        ▼                          └──────┬───────┘                     └──────┬───────┘
         ┌──────────────────────────────┐                 └─────────────────┬──────────────────┘
-   ┌──► │ Step 2: About Me     ↻ loop  │                                   ▼
+   ┌──► │ Step 3: About Me     ↻ loop  │                                   ▼
    │    └──────────────┬───────────────┘                     Owner makes changes to the project  ◄───┐
    │                   ▲                                                   ▼                         │
    │                   ▼                                     Review on dev server + npm test         │
    │    ┌──────────────────────────────┐                                   ▼                         │
-   │    │ Step 3: My Work      ↻ loop  │                     Record theme changes in                 │ adjust
+   │    │ Step 4: My Work      ↻ loop  │                     Record theme changes in                 │ adjust
    │    └──────────────┬───────────────┘                     design-system.md                        │
    │                   ▲                                                   ▼                         │
    │                   ▼                                           Owner satisfied? ──── no ─────────┘
    │    ┌──────────────────────────────┐                                   │ yes
-   └──► │ Step 4: Contact      ↻ loop  │                                   ▼
+   └──► │ Step 5: Contact      ↻ loop  │                                   ▼
         └──────────────┬───────────────┘                     Build + data test pass → merge to main
                        │
                        │                                                                     
@@ -78,7 +84,7 @@ My portfolio/
     Loop:
 
         The three page loops are connected. Work starts in the
-        order 2 → 3 → 4, but a later page can send you back to
+        order 3 → 4 → 5, but a later page can send you back to
         an earlier one.
         
         Structure & proportions: element layout, sizing, spacing,
@@ -104,19 +110,21 @@ My portfolio/
 ═══ LINEAR ════════════════════════════════════════════════════════
 
         ┌──────────────────────────────┐
-        │ Step 5: Consistency & polish │
+        │ Step 6: Consistency & polish │
         └──────────────┬───────────────┘
                        │ merge to main
                        ▼
         ┌──────────────────────────────┐
-        │ Step 6: Deploy               │
+        │ Step 7: Setup visitor        │
+        │ analytics                    │
         └──────────────────────────────┘
 
-    Step 5: check the whole site against design-system.md, fix any
+    Step 2: GitHub Actions workflow that tests, builds and publishes
+    to GitHub Pages on every push to main (done).
+    Step 6: check the whole site against design-system.md, fix any
     drift between pages, and run a mobile and responsive check on
     every page.
-    Step 6: GitHub Actions workflow that builds and publishes to
-    GitHub Pages, then adds the Cloudflare analytics snippet.
+    Step 7: add the Cloudflare analytics snippet.
 
 ═══ EVERY STEP ════════════════════════════════════════════════════
 
