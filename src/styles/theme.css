@@ -59,6 +59,9 @@ html {
   grid-template-columns: 1fr auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-radius: 28px;
+  /* Clips the purple strip to the rounded corners. */
+  overflow: hidden;
 }
 
 .header {
@@ -184,6 +187,7 @@ html {
   /* Crops the portrait photo mostly from the bottom, keeping the face. */
   object-position: 50% 25%;
   border: 3px solid var(--color-border);
+  border-radius: 28px;
 }
 
 /* Narrower windows are too tight for the text to sit beside the image. */

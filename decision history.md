@@ -229,6 +229,10 @@ Options were compared side by side on [palettes.html](palettes.html).
 - **Decision:** make version 4b from [experimental.html](experimental.html) the live site: 18px body text, more space around everything, title and pill navbar on one purple strip with a dark line below, and a deeper off-white (`#ede7f0`). The previous design is saved on the branch `design/classic`.
 - **Why:** *(add your note)*
 
+### 49. Rounded corners
+- **Decision:** make the rounded draft on [experimental.html](experimental.html) the live site: a 28px radius on the frame (including the purple strip) and on the photo.
+- **Why:** *(add your note)*
+
 ## Still pending
 
 - Finish the About Me loop and confirm it, so `page/about` can be merged into `main`.

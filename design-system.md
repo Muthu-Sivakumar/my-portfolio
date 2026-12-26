@@ -21,12 +21,12 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 
 ## Layout
 
-- One centered frame, up to 1140px wide, with a 1px border. It is centered horizontally. About is centered vertically, and every other page starts at the same top position.
+- One centered frame, up to 1140px wide, with a 1px border and 28px rounded corners. It is centered horizontally. About is centered vertically, and every other page starts at the same top position.
 - Top strip: the site title on the left and the navbar on the right, on lilac, with a 1px dark line below. Up to 700px wide, the title sits above the navbar.
 - Navbar: pill links. The current page is filled with the text color; hover is off-white.
 - Page padding: 56px top and sides, 48px bottom (40px and 32px up to 900px wide).
 - Section headings: bold, italic, underlined.
-- Images: 3px border. The About image is 460 x 460px.
+- Images: 3px border and 28px rounded corners. The About image is 460 x 460px.
 - About text beside the image: "Welcome!" centered at the top of the text column, then the two sections. Up to 1000px wide, the image stacks under the text.
 
 ## Not decided yet
