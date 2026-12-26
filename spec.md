@@ -51,12 +51,11 @@
   2. Research
 - Every project gets a card, newest first by end date. The Research section is left for later, and sections have no titles for now.
 - Each endeavor is a card styled like a Pokémon trading card:
-  - **Top strip** in its own color. The project title sits at the top left and the status at the top right: "Live" (green dot), "In progress" (light blue dot, including work being pushed live) or "Completed" (no dot, for work that will never go online).
+  - **Top strip** in its own color. The project title sits at the top left and the dates at the top right, for example `2024 Mar - 2025 Feb` or `2025 Jan - Present`. No status label or dot is shown.
   - **Video** below the strip: a still image with a see-through play button. A silent 5 to 7.5 second MP4 plays only when clicked, one at a time. Clicking again pauses it and shows a see-through pause symbol. It returns to the still image at the end. No other hover effect.
   - **Description box** sits below the video in a different color. Format: `(2–3 word phrase): 1–2 sentence description`.
   - **Tags** below the description box: up to six technologies, most job-relevant first.
-  - **Dates** below the card, for example `2024 Mar - 2025 Feb` or `2025 Jan - Present`.
-  - **Links** below the dates: a "Live site" button, then "Source code" and "How I built it". Each appears only when it is ready.
+  - **Links** below the card: a "Live site" button, then "Source code" and "How I built it". Each appears only when it is ready.
 - Write-ups are pages on this portfolio, covering design decisions and what went well and poorly. Each repo's README links to its page.
 
 **Contact**

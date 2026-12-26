@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Card row preview</title>
-    <!-- Dev-only: shows My Work with three cards per row. ?v=2 halves the cards; ?v=3 is in between; ?v=4 to ?v=6 widen the gap; ?v=7 and ?v=8 add space under the title; ?v=9 to ?v=11 fit the tags on two rows.
+    <!-- Dev-only: shows My Work with three cards per row. ?v=2 halves the cards; ?v=3 is in between; ?v=4 to ?v=6 widen the gap; ?v=7 and ?v=8 add space under the title; ?v=9 to ?v=11 fit the tags on two rows; ?v=12 swaps the status dots for image buttons; ?v=13 doubles them; ?v=14 and ?v=15 use the stepped buttons; ?v=16 to ?v=19 the outlined ones; ?v=20 and ?v=21 the round outlined ones; ?v=22 puts the dates where the status label is, with no dot.
          The production build does not include this file. -->
     <style>
       html,
@@ -54,6 +54,62 @@
           .card__tags { padding: 10px; gap: 6px 4px; font-size: 10px; }
           .card__tags li { padding: 1px 4px; }
         `,
+        // Image buttons for the status dots. The dot is 9px inside a 25px image.
+        12: `
+          .card__status--live::before,
+          .card__status--in-progress::before { border: 0; border-radius: 0; background: url("experiments/status-live.png") -8px -7px / 25px 25px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-in-progress.png"); }
+        `,
+        // The same images at twice the size, so the pixels show.
+        13: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 18px; height: 18px; border: 0; border-radius: 0; background: url("experiments/status-live.png") -16px -14px / 50px 50px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-in-progress.png"); }
+        `,
+        // The stepped buttons at 9px (14) and 18px (15).
+        14: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 9px; height: 9px; border: 0; border-radius: 0; background: url("experiments/status-cross-live.png") -5.727px -4.909px / 20.455px 20.455px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-cross-in-progress.png"); }
+        `,
+        15: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 18px; height: 18px; border: 0; border-radius: 0; background: url("experiments/status-cross-live.png") -11.455px -9.818px / 40.909px 40.909px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-cross-in-progress.png"); }
+        `,
+        // The outlined buttons at 9px (16), 11px (17), 18px (18) and 22px (19).
+        16: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 9px; height: 9px; border: 0; border-radius: 0; background: url("experiments/status-outline-live.png") -5.727px -4.909px / 20.455px 20.455px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-outline-in-progress.png"); }
+        `,
+        17: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 11px; height: 11px; border: 0; border-radius: 0; background: url("experiments/status-outline-live.png") -7.0px -6.0px / 25.0px 25.0px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-outline-in-progress.png"); }
+        `,
+        18: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 18px; height: 18px; border: 0; border-radius: 0; background: url("experiments/status-outline-live.png") -11.455px -9.818px / 40.909px 40.909px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-outline-in-progress.png"); }
+        `,
+        19: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 22px; height: 22px; border: 0; border-radius: 0; background: url("experiments/status-outline-live.png") -14.0px -12.0px / 50.0px 50.0px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-outline-in-progress.png"); }
+        `,
+        // The round outlined buttons at 9px (20) and 18px (21).
+        20: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 9px; height: 9px; border: 0; border-radius: 0; background: url("experiments/status-ring-live.png") -8px -7px / 25px 25px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-ring-in-progress.png"); }
+        `,
+        21: `
+          .card__status--live::before,
+          .card__status--in-progress::before { width: 18px; height: 18px; border: 0; border-radius: 0; background: url("experiments/status-ring-live.png") -16px -14px / 50px 50px no-repeat; image-rendering: pixelated; }
+          .card__status--in-progress::before { background-image: url("experiments/status-ring-in-progress.png"); }
+        `,
+        // 22, dates in place of the status label, is now the site itself.
       };
       const version = new URLSearchParams(location.search).get("v");
       const frame = document.querySelector("iframe");

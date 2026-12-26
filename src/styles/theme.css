@@ -5,8 +5,6 @@
   --color-navbar: #cdbfd6;
   --color-text: #231a2b;
   --color-border: #231a2b;
-  --color-live: #2e9e4f;
-  --color-in-progress: #8fd0f5;
   /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
   --background-image:
     linear-gradient(rgb(171 157 177 / 0.675), rgb(171 157 177 / 0.675)),
@@ -246,30 +244,10 @@ html {
   font-size: 15px;
 }
 
-/* Status at the top right: a label, with a dot for live and ongoing work. */
-.card__status {
-  display: flex;
+.card__dates {
   flex-shrink: 0;
-  align-items: center;
-  gap: 5px;
+  margin: 0;
   font-size: 12px;
-}
-
-.card__status--live::before,
-.card__status--in-progress::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-}
-
-.card__status--live::before {
-  background: var(--color-live);
-}
-
-.card__status--in-progress::before {
-  background: var(--color-in-progress);
 }
 
 /* The still image or video at the top of the card. */
@@ -347,11 +325,6 @@ html {
   padding: 1px 7px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-}
-
-.card__dates {
-  margin: 8px 0 0;
-  font-size: 13px;
 }
 
 .card__links {
