@@ -8,8 +8,9 @@ const data = JSON.parse(
   readFileSync(new URL("../data/portfolio.template.json", import.meta.url), "utf8"),
 );
 
-// Dates look like "2025 Jan - 2026 Mar", or a single "2024 Mar".
-const DATE_PATTERN = /^\d{4} [A-Z][a-z]{2}( - \d{4} [A-Z][a-z]{2})?$/;
+// Dates look like "2025 Jan - 2026 Mar", "2025 Jan - Present", or a single "2024 Mar".
+const MONTH = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
+const DATE_PATTERN = new RegExp(`^\\d{4} ${MONTH}( - (\\d{4} ${MONTH}|Present))?$`);
 
 const isNonEmptyString = (v) => typeof v === "string" && v.trim().length > 0;
 const isHttpUrl = (v) => typeof v === "string" && /^https?:\/\//.test(v);
@@ -22,9 +23,12 @@ const cardChecks = {
   imageUrl: isNonEmptyString,
   descriptionPhrase: (v) => isNonEmptyString(v) && wordCount(v) >= 2 && wordCount(v) <= 3,
   description: isNonEmptyString,
-  tags: (v) => Array.isArray(v) && v.length > 0 && v.every(isNonEmptyString),
-  writeupUrl: isHttpUrl,
+  status: (v) => ["live", "in-progress", "completed"].includes(v),
+  tags: (v) => Array.isArray(v) && v.length > 0 && v.length <= 6 && v.every(isNonEmptyString),
 };
+
+// Links are left out until they have somewhere to go.
+const OPTIONAL_LINKS = ["liveUrl", "sourceUrl", "writeupUrl"];
 
 test("about section has name, welcome, and sections", () => {
   for (const field of ["name", "welcome"]) {
@@ -59,6 +63,17 @@ for (const section of ["fullStack", "research"]) {
       for (const [field, check] of Object.entries(cardChecks)) {
         assert.ok(check(card[field]), `work.${section}[${index}].${field} is missing or invalid`);
       }
+      for (const field of OPTIONAL_LINKS) {
+        assert.ok(
+          card[field] === undefined || isHttpUrl(card[field]),
+          `work.${section}[${index}].${field} must be an http(s) URL`,
+        );
+      }
+      assert.ok(
+        card.videoUrl === undefined || isNonEmptyString(card.videoUrl),
+        `work.${section}[${index}].videoUrl is empty`,
+      );
+      assert.ok(card.status !== "live" || card.liveUrl, `work.${section}[${index}] is live but has no liveUrl`);
     });
   });
 }

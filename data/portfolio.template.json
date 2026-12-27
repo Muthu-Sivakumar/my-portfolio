@@ -23,28 +23,46 @@
   "work": {
     "fullStack": [
       {
-        "id": "project-one",
-        "title": "Project Title",
-        "dates": "2025 Jan - 2026 Mar",
-        "imageUrl": "/images/work/project-one.png",
-        "descriptionPhrase": "Short Phrase Here",
-        "description": "One or two sentences in plain language describing what the project does and why it matters.",
-        "tags": ["Full-Stack", "User Platform"],
-        "writeupUrl": "https://github.com/your-username/project-one/blob/main/WRITEUP.md"
+        "id": "living-ground-up",
+        "title": "Living Ground Up",
+        "status": "live",
+        "dates": "2026 Jul - Present",
+        "imageUrl": "images/work/living-ground-up.png",
+        "videoUrl": "videos/work/placeholder.webm",
+        "descriptionPhrase": "Blog site",
+        "description": "My space where I share my thoughts on independence and what makes a joyful life.",
+        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "liveUrl": "https://example.com/living-ground-up",
+        "sourceUrl": "https://github.com/your-username/living-ground-up",
+        "writeupUrl": "https://example.com/living-ground-up/how-i-built-it"
+      },
+      {
+        "id": "th-games",
+        "title": "T&H Games",
+        "status": "in-progress",
+        "dates": "2026 Nov - Present",
+        "imageUrl": "images/work/th-games.png",
+        "videoUrl": "videos/work/placeholder.webm",
+        "descriptionPhrase": "Gaming platform",
+        "description": "Users access fresh weekly games on the browser for $4/mo.",
+        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "sourceUrl": "https://github.com/your-username/th-games",
+        "writeupUrl": "https://example.com/th-games/how-i-built-it"
+      },
+      {
+        "id": "wardenfall",
+        "title": "Wardenfall",
+        "status": "completed",
+        "dates": "2026 Nov - 2026 Dec",
+        "imageUrl": "images/work/wardenfall.png",
+        "descriptionPhrase": "2D platformer",
+        "description": "Survive as long as you can! Users can customize their gameplay with different classes, skills, and items.",
+        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "sourceUrl": "https://github.com/your-username/wardenfall",
+        "writeupUrl": "https://example.com/wardenfall/how-i-built-it"
       }
     ],
-    "research": [
-      {
-        "id": "research-one",
-        "title": "Research Title",
-        "dates": "2024 Mar - 2025 Feb",
-        "imageUrl": "/images/work/research-one.png",
-        "descriptionPhrase": "Short Phrase Here",
-        "description": "One or two sentences in plain language describing the research question and the outcome.",
-        "tags": ["Research"],
-        "writeupUrl": "https://example.com/research-one-writeup"
-      }
-    ]
+    "research": []
   },
   "contact": {
     "email": "you@example.com",

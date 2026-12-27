@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Frontend experiments</title>
-    <!-- Dev-only: open /experimental.html while "npm run dev" is running.
+    <!-- "Try it live" must link to a saved copy in experiments/frozen/, never to
+         the real page, which changes under old experiments.
+         Dev-only: open /experimental.html while "npm run dev" is running.
          The production build does not include this file or experiments/.
          Add each new experiment as its own <section>, newest first. -->
     <style>
@@ -35,14 +37,21 @@
   <body>
     <h1>Frontend experiments</h1>
     <section>
-      <h2>1. Rounded corners</h2>
+      <h2>2. "Link N/A" where there is no live site</h2>
+      <p><strong>Status: chosen</strong></p>
       <p>
-        The live design with a 28px radius on the frame (including the purple strip) and on the photo. Nothing else
-        changes. Status: chosen, now the live site. <a href="rounded-preview.html">Try it live</a>.
+        T&amp;H Games and Wardenfall show "Link N/A" in gray. The other two links read "Source code" and "Writeup".
+        <a href="experiments/frozen/link-na.html" target="_blank">Try it live</a>
       </p>
-      <a href="experiments/rounded.png">
-        <img src="experiments/rounded.png" alt="Live design with rounded corners" />
-      </a>
+      <img src="experiments/cards-link-na.png" alt='My Work cards showing Link N/A in place of the missing live site link' />
+    </section>
+    <section>
+      <h2>1. "N/A" where there is no live site</h2>
+      <p>
+        T&amp;H Games and Wardenfall show "N/A" in gray. The other two links read "Source code" and "Writeup".
+        <a href="experiments/frozen/na.html" target="_blank">Try it live</a>
+      </p>
+      <img src="experiments/cards-na.png" alt='My Work cards showing N/A in place of the missing live site link' />
     </section>
   </body>
 </html>

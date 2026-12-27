@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment: phone layout, name and dates on one line</title>
+<style>
+  body { margin: 0; padding: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-family: system-ui, sans-serif; background: #555; color: #fff; }
+  figure { margin: 0; }
+  figcaption { padding-bottom: 6px; font-size: 14px; text-align: center; }
+  iframe { display: block; border: 0; height: 800px; }
+</style>
+</head>
+<body>
+<figure><figcaption>Before, 360px</figcaption><iframe title="Before, 360px" width="360" src="narrow-before.html"></iframe></figure>
+<figure><figcaption>One line, 360px</figcaption><iframe title="One line, 360px" width="360" src="narrow-one-line.html"></iframe></figure>
+<figure><figcaption>Before, 320px</figcaption><iframe title="Before, 320px" width="320" src="narrow-before.html"></iframe></figure>
+<figure><figcaption>One line, 320px</figcaption><iframe title="One line, 320px" width="320" src="narrow-one-line.html"></iframe></figure>
+<script>
+  // Phones draw no scrollbar, so the frames must not give up width to one.
+  for (const frame of document.querySelectorAll("iframe")) {
+    const hide = () => frame.contentDocument.head?.insertAdjacentHTML("beforeend",
+      "<style>html { scrollbar-width: none; scrollbar-gutter: auto; }</style>");
+    frame.addEventListener("load", hide);
+  }
+</script>
+</body>
+</html>
