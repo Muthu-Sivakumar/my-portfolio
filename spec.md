@@ -59,7 +59,7 @@
 - Write-ups are pages on this portfolio, covering design decisions and what went well and poorly. Each repo's README links to its page.
 
 **Contact**
-- Below the navbar, a box containing email, LinkedIn, GitHub, and X.
+- Below the navbar, LinkedIn, GitHub and X icons in a row, each named, with the email address and a copy button in a box underneath.
 
 ### Consistent Organization
 

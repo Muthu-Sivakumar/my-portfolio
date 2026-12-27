@@ -363,6 +363,121 @@ html {
   border-radius: 999px;
 }
 
+/* Contact: the profile icons in a row, with the email box centered below. */
+.contact {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 32px 0 0;
+  padding: 24px 32px;
+  list-style: none;
+  font-size: 17px;
+}
+
+.contact li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.contact__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.contact__link svg {
+  width: 30px;
+  height: 30px;
+}
+
+.contact__email {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.contact__copy {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 8px 6px 8px 12px;
+  background: var(--color-description);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.contact__text {
+  min-width: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.contact__tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  padding: 2px 8px;
+  font-size: 13px;
+  color: var(--color-surface);
+  background: var(--color-text);
+  border-radius: 6px;
+  visibility: hidden;
+}
+
+.contact__copy--done .contact__tip {
+  visibility: visible;
+}
+
+.contact__copy button {
+  display: flex;
+  flex: none;
+  padding: 9px 6px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact__copy button:hover {
+  background: var(--color-navbar);
+}
+
+.contact__copy svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact__copy--done svg {
+  color: #1a7f37;
+}
+
+.contact__status {
+  width: 100%;
+  max-width: 440px;
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Read out by screen readers; sighted visitors see "Copied!". */
+.contact__status--unseen {
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 /* Narrower windows are too tight for the text to sit beside the image. */
 @media (max-width: 1000px) {
   .about__split {
@@ -422,6 +537,45 @@ html {
 
   /* Smaller, so the three links fit in a narrow card. */
   .page .card__strip {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact {
+    gap: 8px;
+    padding: 16px 6px;
+  }
+
+  .contact li {
+    width: 58px;
+  }
+
+  .contact__link {
+    width: 54px;
+  }
+
+  .contact__link svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .contact li {
+    width: 56px;
+  }
+
+  .contact__copy {
+    padding: 6px 6px 6px 8px;
+  }
+
+  .contact__text {
     font-size: 14px;
   }
 }

@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<base href="/" />
+<title>Experiment: contact-plain</title>
+<style>
+/* Shared theme. Values are recorded in design-system.md. */
+:root {
+  --color-background: #ab9db1;
+  --color-surface: #ede7f0;
+  --color-navbar: #cdbfd6;
+  --color-description: #ddd3e3;
+  --color-text: #231a2b;
+  --color-muted: #4f4457;
+  --color-border: #231a2b;
+  /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
+  --background-image:
+    linear-gradient(rgb(171 157 177 / 0.675), rgb(171 157 177 / 0.675)),
+    url("/images/background-tile-lavender.png");
+
+  --font-body: "Times New Roman", Times, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 10px;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  /* Repeated as tiles over the background color. */
+  background-image: var(--background-image);
+}
+
+/* Centers the About Me frame on the screen. Every page starts at that
+   same top. margin: auto keeps the top reachable in a small window. */
+html {
+  scrollbar-gutter: stable;
+}
+
+#root {
+  display: flex;
+  min-height: calc(100vh - 20px);
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 1140px);
+  margin: auto;
+}
+
+.stage__sizer {
+  visibility: hidden;
+}
+
+.stage__current {
+  position: absolute;
+  inset: 0 0 auto 0;
+  /* Keeps a gap under a page taller than the window. */
+  padding-bottom: 10px;
+}
+
+/* Title and navbar share the purple strip on top; the page sits below. */
+.frame {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  /* Clips the purple strip to the rounded corners. */
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 22px 0 22px 48px;
+  background: var(--color-navbar);
+  /* A title that wraps on a phone stays centered. */
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Pill links; the current page is filled with the text color. */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 48px;
+  background: var(--color-navbar);
+}
+
+.navbar__link {
+  white-space: nowrap;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 16px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.navbar__link:hover {
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.navbar__link.active {
+  font-weight: 700;
+  color: var(--color-surface);
+  background: var(--color-text);
+}
+
+.page {
+  grid-column: 1 / -1;
+  padding: 56px 56px 48px;
+  border-top: 1px solid var(--color-border);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.page h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 26px;
+}
+
+/* Links in page text use the text color and stay underlined. */
+.page a {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.about__section {
+  margin-bottom: 24px;
+}
+
+.about__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+/* The text column is as tall as the image: the welcome heading, then two equal
+   rows for the sections. It sits 6px lower than the top of the image. */
+.about__text {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  transform: translateY(6px);
+}
+
+/* Moves only the heading down; the sections stay where they are. */
+.about__welcome {
+  position: relative;
+  top: 6px;
+}
+
+.page .about__welcome {
+  margin-bottom: 32px;
+}
+
+.about__text .about__section,
+.about__text .about__section p:last-child {
+  margin-bottom: 0;
+}
+
+/* Keeps the sections apart when the text fills its space, as when stacked.
+   first-of-type, not first-child: the welcome heading is the first child. */
+.about__text .about__section:first-of-type {
+  /* Side by side, rests at the bottom of its row, close to the next section. */
+  align-self: end;
+  padding-bottom: 44px;
+}
+
+.about__heading {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.about__highlight {
+  font-weight: 700;
+}
+
+.about__image {
+  /* Against the right padding, so it is as far from the frame as the text. */
+  justify-self: end;
+  align-self: start;
+  width: 460px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* Crops the portrait photo mostly from the bottom, keeping the face. */
+  object-position: 50% 25%;
+  border: 3px solid var(--color-border);
+  border-radius: 28px;
+}
+
+/* My Work: cards wrap in centered rows. */
+.work h2 {
+  margin-bottom: 32px;
+}
+
+.work__section + .work__section {
+  margin-top: 40px;
+}
+
+.work__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* 32px between rows, 48px between cards side by side. */
+  gap: 32px 48px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* Grows so the tags in a row line up. */
+.card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  border: 3px solid var(--color-border);
+  border-radius: 22px;
+}
+
+/* The project name and its dates, above the card. */
+.card__heading {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Kept whole, so a long name moves all of the dates to the next line. */
+.card__dates {
+  white-space: nowrap;
+}
+
+.card__title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* The links across the top of the card, with equal gaps between and around them. */
+.page .card__strip {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 15px;
+  white-space: nowrap;
+  background: var(--color-navbar);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Takes the width of the missing link, unseen, so the others stay put. */
+.card__blank {
+  font-weight: 700;
+  visibility: hidden;
+}
+
+/* Takes the width of "Live site", with "Link N/A" centered over it. */
+.card__na {
+  position: relative;
+  font-weight: 700;
+}
+
+.card__na > :first-child {
+  visibility: hidden;
+}
+
+.card__na > :last-child {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 400;
+  text-decoration: underline;
+  color: var(--color-muted);
+}
+
+/* The still image or video at the top of the card. */
+.card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-background);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__video {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+}
+
+.card__video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The see-through play or pause symbol over the middle of the video. */
+.card__symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(35 26 43 / 0.55);
+  transition: opacity 0.3s;
+}
+
+.card__symbol svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+.card__video--playing .card__symbol {
+  opacity: 0;
+}
+
+.page .card__description {
+  flex: 1;
+  margin: 0;
+  padding: 11px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  background: var(--color-description);
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.card__tags li {
+  padding: 1px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+/* Narrower windows are too tight for the text to sit beside the image. */
+@media (max-width: 1000px) {
+  .about__split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about__text {
+    grid-template-rows: auto;
+    transform: none;
+  }
+
+  .about__welcome {
+    top: 0;
+  }
+
+  /* Stacked under the text, the image is centered. */
+  .about__image {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 40px 32px;
+  }
+}
+
+/* The title sits above the navbar before it would have to wrap beside it. */
+@media (max-width: 800px) {
+  .frame {
+    /* minmax lets the column shrink below a card's width. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header {
+    justify-content: center;
+    padding: 22px 24px 12px;
+  }
+
+  .navbar {
+    justify-content: center;
+    padding: 0 10px 18px;
+  }
+}
+
+/* Phones. */
+@media (max-width: 700px) {
+  .navbar__link {
+    padding: 10px 14px;
+  }
+
+  .page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Smaller, so the three links fit in a narrow card. */
+  .page .card__strip {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .page .card__strip {
+    font-size: 12px;
+  }
+}
+
+
+        .contact { list-style: none; margin: 32px auto 0; padding: 0; font-size: 17px; }
+        .contact a { color: inherit; overflow-wrap: anywhere; }
+        .contact--list { max-width: 460px; border: 2px solid var(--color-border); border-radius: 22px; background: var(--color-description); overflow: hidden; }
+        .contact--list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 24px; }
+        .contact--list li + li { border-top: 1px solid var(--color-border); }
+        .contact--tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 560px; }
+        .contact--tiles a { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; box-sizing: border-box; padding: 24px 12px; text-align: center; text-decoration: none; border: 2px solid var(--color-border); border-radius: 22px; background: var(--color-description); }
+        .contact--tiles strong { font-size: 20px; }
+        .contact--buttons { display: flex; justify-content: center; gap: 28px; }
+        .contact--buttons li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; }
+        .contact__button { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; padding: 0; color: var(--color-text); background: var(--color-navbar); border: 2px solid var(--color-border); border-radius: 50%; cursor: pointer; }
+        .contact__dialog { box-sizing: border-box; width: min(420px, calc(100% - 24px)); padding: 24px 18px 18px; text-align: center; font-family: var(--font-body); color: var(--color-text); background: var(--color-surface); border: 2px solid var(--color-border); border-radius: 22px; }
+        .contact__dialog::backdrop { background: rgb(35 26 43 / 0.5); }
+        .contact__copy { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding: 8px 8px 8px 12px; background: var(--color-description); border: 1px solid var(--color-border); border-radius: 8px; }
+        .contact__text { min-width: 0; font-size: 16px; overflow-wrap: anywhere; text-align: left; }
+        .contact__tip { position: absolute; right: 0; bottom: calc(100% + 4px); padding: 2px 8px; font-size: 13px; color: var(--color-surface); background: var(--color-text); border-radius: 6px; visibility: hidden; }
+        .contact__copy--done .contact__tip { visibility: visible; }
+        .contact__dialog button { padding: 8px 18px; font: inherit; font-weight: 700; color: inherit; background: var(--color-navbar); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; }
+        .contact__status { min-height: 1.4em; margin: 12px 0; }
+        .contact__dialog { padding-top: 52px; }
+        .contact__dialog .contact__close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; font-size: 26px; font-weight: 400; line-height: 1; background: none; border: 0; border-radius: 6px; }
+        .contact__dialog .contact__close:hover { background: var(--color-navbar); }
+        .contact__inline { max-width: 440px; margin: 8px auto 0; font-size: 17px; }
+        .contact__row { display: flex; align-items: center; gap: 14px; }
+        .contact__row > [role="img"] { display: flex; flex: none; font-size: 26px; }
+        /* The box is only as wide as the email and its button. */
+        .contact__row { justify-content: center; }
+        .contact__row div.contact__copy { flex: 0 1 auto; min-width: 0; gap: 12px; margin: 0; }
+        .contact__inline .contact__status { margin: 10px 0 0; text-align: center; line-height: 1.4; }
+        @media (max-width: 360px) { .contact__row { gap: 6px; } .contact__row > [role="img"] { font-size: 19px; } .contact__row .contact__text { font-size: 12.5px; } }
+        @media (max-width: 360px) { .contact__row > div.contact__copy:only-child .contact__text { font-size: 14px; } }
+        /* 7: the copy icon sits right beside the email, with equal space at both ends. */
+        .contact__row > div.contact__copy:only-child { gap: 7px; padding-right: 6px; }
+        .contact__row > div.contact__copy:only-child button { padding: 9px 6px; }
+        .contact__status--hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        /* The message is unseen but keeps its line, so the page does not shrink. */
+        .contact__inline .contact__status--hidden { position: static; width: auto; height: auto; white-space: nowrap; }
+        div.contact__copy button { display: flex; flex: none; padding: 9px; border-radius: 6px; background: none; border: 0; }
+        div.contact__copy button:hover { background: var(--color-navbar); }
+        .contact__copy svg { width: 18px; height: 18px; }
+        .contact__check-icon, .contact__copy--done .contact__copy-icon { display: none; }
+        .contact__copy--done .contact__check-icon { display: block; color: #1a7f37; }
+        .contact__dialog .contact__status { min-height: 0; margin: 0; }
+        .contact__dialog .contact__status:not(:empty) { margin-top: 12px; }
+        div.contact__copy { margin-bottom: 0; }
+        @media (max-width: 360px) { .contact__dialog { padding-left: 10px; padding-right: 10px; } div.contact__copy { gap: 4px; padding: 6px 4px 6px 8px; } .contact__text { font-size: 14px; } div.contact__copy button { padding: 6px; } }
+        .contact__icon { width: 1.15em; height: 1.15em; flex: none; }
+        .contact--list strong { display: flex; align-items: center; gap: 10px; }
+        .contact--tiles .contact__icon { width: 30px; height: 30px; }
+        .contact--list li { align-items: center; }
+        .contact--list strong { flex-direction: column; gap: 4px; min-width: 70px; }
+        .contact--list .contact__icon { width: 26px; height: 26px; }
+        @media (max-width: 360px) { .contact--list li { flex-direction: column; gap: 8px; } }
+        @media (max-width: 360px) { .contact { font-size: 15px; } .contact--list li { padding: 14px; } .contact--tiles { grid-template-columns: 1fr; } .contact--tiles a { padding: 20px 6px; } }
+        .contact--buttons .contact__icon { width: 30px; height: 30px; }
+        .contact--boxed { width: fit-content; padding: 24px 32px; background: var(--color-description); border: 2px solid var(--color-border); border-radius: 22px; }
+        .contact--boxed .contact__button { height: 44px; background: none; border: 0; border-radius: 10px; }
+        .contact--unboxed { background: none; border: 0; }
+        @media (max-width: 600px) { .contact--buttons { gap: 8px; } .contact--buttons li { width: 58px; } .contact__button { width: 54px; height: 54px; } .contact--buttons .contact__icon { width: 24px; height: 24px; } }
+        @media (max-width: 600px) { .contact--boxed { padding: 16px 6px; } }
+        @media (max-width: 360px) { .contact--boxed { gap: 4px; font-size: 14px; } .contact--boxed li { width: 56px; } }
+      
+</style>
+</head>
+<body>
+<div id="root"><div class="stage"><div class="stage__sizer" aria-hidden="true" inert=""><div class="frame"><header class="header"><h1>Muthuraman Sivakumar's Portfolio</h1></header><nav class="navbar"><a class="navbar__link" data-discover="true">About</a><a class="navbar__link" data-discover="true">My Work</a><a aria-current="page" class="navbar__link active" data-discover="true">Contact</a></nav><main class="page"><div class="about"><div class="about__split"><div class="about__text"><h2 class="about__welcome">Welcome!</h2><section class="about__section"><h3 class="about__heading">Myself</h3><p>Hello! My name is Muthu. I graduated from UT Dallas in December 2026 with a Bachelor's in Information Technology and Systems. I'm located in Dallas, TX and am looking for full-stack SWE roles.</p></section><section class="about__section"><h3 class="about__heading">Portfolio</h3><p>This portfolio covers my full-stack experience. This includes a gaming platform I'm solo developing, an AI-engineered game, and a personal blog site. Click <a href="#/work" data-discover="true">here</a> to see more.</p></section></div><img class="about__image" alt="Muthuraman Sivakumar" src="images/about.jpg"></div></div></main></div></div><div class="stage__current"><div class="frame"><header class="header"><h1>Muthuraman Sivakumar's Portfolio</h1></header><nav class="navbar"><a class="navbar__link" data-discover="true">About</a><a class="navbar__link" data-discover="true">My Work</a><a aria-current="page" class="navbar__link active" data-discover="true">Contact</a></nav><main class="page"><section><h2>Contact</h2><ul class="contact contact--buttons contact--boxed contact--unboxed"><li><a class="contact__button" aria-label="LinkedIn" href="https://www.linkedin.com/in/muthuraman-sivakumar/" target="_blank" rel="noreferrer"><svg class="contact__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path></svg></a><span aria-hidden="true">LinkedIn</span></li><li><a class="contact__button" aria-label="GitHub" href="https://github.com/Muthu-Sivakumar" target="_blank" rel="noreferrer"><svg class="contact__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"></path></svg></a><span aria-hidden="true">GitHub</span></li><li><a class="contact__button" aria-label="X" href="https://x.com/muthu536063" target="_blank" rel="noreferrer"><svg class="contact__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path></svg></a><span aria-hidden="true">X</span></li></ul>
+        <div class="contact__inline">
+          <div class="contact__row"><div class="contact__copy">
+                <span class="contact__text">muthusivakumar27@gmail.com</span>
+                <span class="contact__tip" aria-hidden="true">Copied!</span>
+                <button type="button" data-copy="" aria-label="Copy email address" title="Copy">
+                  <svg class="contact__copy-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg>
+                  <svg class="contact__check-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
+                </button>
+              </div>
+              </div>
+          <p class="contact__status" role="status"></p>
+        </div></section></main></div></div></div></div>
+<script>(function wire(doc) {
+        let timer;
+        doc.addEventListener("click", async (event) => {
+          const button = event.target.closest("button");
+          const dialog = doc.querySelector(".stage__current .contact__dialog");
+          const holder = dialog ?? doc.querySelector(".stage__current .contact__inline");
+          if (!button || !holder) return;
+          const box = holder.querySelector(".contact__copy");
+          const text = holder.querySelector(".contact__text");
+          const status = holder.querySelector(".contact__status");
+          const reset = () => {
+            clearTimeout(timer);
+            box.classList.remove("contact__copy--done");
+            status.textContent = "";
+            status.classList.remove("contact__status--hidden");
+          };
+          if (button.hasAttribute("data-open")) { reset(); dialog.showModal(); }
+          if (button.hasAttribute("data-close")) dialog.close();
+          if (button.hasAttribute("data-copy")) {
+            reset();
+            try {
+              await doc.defaultView.navigator.clipboard.writeText(text.textContent);
+              box.classList.add("contact__copy--done");
+              // Read out by screen readers; sighted visitors see "Copied!".
+              status.classList.add("contact__status--hidden");
+              status.textContent = "Email copied to your clipboard.";
+              timer = setTimeout(reset, 2000);
+            } catch {
+              doc.defaultView.getSelection().selectAllChildren(text);
+              status.textContent = "Couldn't copy. The address is selected, so you can copy it yourself.";
+            }
+          }
+        });
+      })(document)</script>
+</body>
+</html>
