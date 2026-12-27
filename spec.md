@@ -52,7 +52,7 @@
 - Every project gets a card, newest first by end date. The Research section is left for later, and the page heading names the full-stack section.
 - Each endeavor is a card styled like a Pokémon trading card:
   - **Heading** above the card: `Project title (03/2024 - 02/2025)`, with the dates written as month/year and "Present" for ongoing work.
-  - **Top strip** in its own color, holding the links: "Live site", "Source code" and "How I built it". Each appears only when it is ready.
+  - **Top strip** in its own color, holding the links: "Live site", "Source code" and "Write-up". Each keeps the same place on every card, with equal gaps; a link that is not ready leaves its place blank.
   - **Video** below the strip: a still image with a see-through play button. A silent 5 to 7.5 second MP4 plays only when clicked, one at a time. Clicking again pauses it and shows a see-through pause symbol. It returns to the still image at the end. No other hover effect.
   - **Description box** sits below the video in a different color. Format: `(2–3 word phrase): 1–2 sentence description`.
   - **Tags** beneath the card: up to six technologies, most job-relevant first.

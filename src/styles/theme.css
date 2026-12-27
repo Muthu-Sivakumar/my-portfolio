@@ -242,18 +242,22 @@ html {
   font-weight: 700;
 }
 
-/* The links across the top of the card; whole links wrap on small phones. */
+/* The links across the top of the card, with equal gaps between and around them. */
 .page .card__strip {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 12px;
+  justify-content: space-evenly;
   margin: 0;
-  padding: 10px 6px;
+  padding: 10px 0;
   font-size: 13px;
   white-space: nowrap;
   background: var(--color-navbar);
   border-bottom: 1px solid var(--color-border);
+}
+
+/* Takes the width of the missing link, unseen, so the others stay put. */
+.card__blank {
+  font-weight: 700;
+  visibility: hidden;
 }
 
 /* The still image or video at the top of the card. */
@@ -375,9 +379,14 @@ html {
     padding: 0 18px 18px;
   }
 
-  /* Smaller, so the three links stay on one line in a narrow card. */
+  /* Smaller, so the three links fit in a narrow card. */
   .page .card__strip {
-    column-gap: 8px;
     font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .page .card__strip {
+    font-size: 11px;
   }
 }

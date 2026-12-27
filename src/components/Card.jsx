@@ -24,12 +24,12 @@ function CardImage({ title, imageUrl }) {
 export default function Card({ card }) {
   const { title, dates, imageUrl, videoUrl, descriptionPhrase, description, tags } = card;
   const { liveUrl, sourceUrl, writeupUrl } = card;
-  // Each link appears only once it has somewhere to go.
+  // Every card has the same three places; a link without a URL leaves its place blank.
   const links = [
     ["Live site", liveUrl],
     ["Source code", sourceUrl],
-    ["How I built it", writeupUrl],
-  ].filter(([, url]) => url);
+    ["Write-up", writeupUrl],
+  ];
 
   return (
     <article className="card">
@@ -37,15 +37,19 @@ export default function Card({ card }) {
         <span className="card__title">{title}</span> ({numericDates(dates)})
       </h3>
       <div className="card__body">
-        {links.length > 0 && (
-          <p className="card__strip">
-            {links.map(([label, url]) => (
+        <p className="card__strip">
+          {links.map(([label, url]) =>
+            url ? (
               <a key={label} href={url} target="_blank" rel="noreferrer">
                 {label}
               </a>
-            ))}
-          </p>
-        )}
+            ) : (
+              <span key={label} className="card__blank" aria-hidden="true">
+                {label}
+              </span>
+            ),
+          )}
+        </p>
         {videoUrl ? (
           <CardVideo title={title} videoUrl={videoUrl} posterUrl={imageUrl} />
         ) : (

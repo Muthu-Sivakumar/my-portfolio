@@ -164,6 +164,16 @@
         .card__heading strong { font-size: 15px; }
         .card__above { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; margin: 0; font-size: 13px; white-space: nowrap; }
       `;
+      // Each link keeps its own place in the strip, used or not, evenly spaced (34).
+      STYLES[34] = `
+        .page .card__strip { display: flex; flex-wrap: nowrap; justify-content: space-evenly; column-gap: 0; padding: 10px 0; }
+        @media (max-width: 340px) { .page .card__strip { font-size: 11px; } }
+      `;
+      // Fixed places with a short third label, so the row is even (35).
+      STYLES[35] = `
+        .page .card__strip { display: flex; flex-wrap: nowrap; justify-content: space-evenly; column-gap: 0; padding: 10px 0; }
+        @media (max-width: 340px) { .page .card__strip { font-size: 11px; } }
+      `;
       // The page no longer draws links, so they are added from the data file.
       const addLinks = async (doc) => {
         const { work } = await (await fetch("data/portfolio.template.json")).json();
@@ -195,6 +205,20 @@
         // Repeats each section's card until the row has three, including
         // after moving between pages.
         const fill = () => {
+          if (version === "34" || version === "35") {
+            for (const strip of doc.querySelectorAll(".card__strip")) {
+              ["Live site", "Source code", version === "35" ? "Write-up" : "How I built it"].forEach((label, place) => {
+                if (strip.children[place]?.dataset.place === label) return;
+                // "Write-up" is the "How I built it" link, renamed.
+                const link = [...strip.children].find((item) => item.textContent === (label === "Write-up" ? "How I built it" : label));
+                if (link) link.textContent = label;
+                // A missing link still takes its width, unseen, so the others stay put.
+                const item = link ?? Object.assign(doc.createElement("span"), { textContent: label, style: "visibility: hidden; font-weight: 700" });
+                item.dataset.place = label;
+                strip.insertBefore(item, strip.children[place] ?? null);
+              });
+            }
+          }
           if (["30", "31", "32", "33"].includes(version)) addLinks(doc);
           if (version === "32" || version === "33") {
             for (const card of doc.querySelectorAll(".card")) {
