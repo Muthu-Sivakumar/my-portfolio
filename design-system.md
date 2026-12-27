@@ -11,7 +11,7 @@ The master style record. Every page loop reads this first. The values live in [s
 | Top strip | `#cdbfd6` (lilac) |
 | Text and borders | `#231a2b` (deep plum) |
 
-The palette is "E: Lavender", chosen from the comparison page ([palettes.html](palettes.html)).
+The palette is "E: Lavender".
 
 ## Fonts
 
@@ -28,6 +28,12 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 - Section headings: bold, italic, underlined.
 - Images: 3px border and 28px rounded corners. The About image is 460 x 460px.
 - About text beside the image: "Welcome!" centered at the top of the text column, then the two sections. Up to 1000px wide, the image stacks under the text.
+
+## Contact
+
+- LinkedIn, GitHub and X icons (30px, 24px up to 600px wide) in a centered row, with bold names below.
+- Under them, the email address in a box (`#ddd3e3`, 1px border, 8px radius) with a copy button. Copying shows a green check mark and "Copied!" for 2 seconds, without changing the page's size.
+- Icons: Bootstrap Icons and GitHub Octicons, MIT; notices in [public/licenses/icons.txt](public/licenses/icons.txt).
 
 ## Not decided yet
 
