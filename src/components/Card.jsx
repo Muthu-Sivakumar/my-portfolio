@@ -20,16 +20,32 @@ function CardImage({ title, imageUrl }) {
   );
 }
 
-// One endeavor, styled like a trading card, with its tags below.
+// One endeavor, styled like a trading card, with its name above and tags below.
 export default function Card({ card }) {
   const { title, dates, imageUrl, videoUrl, descriptionPhrase, description, tags } = card;
+  const { liveUrl, sourceUrl, writeupUrl } = card;
+  // Each link appears only once it has somewhere to go.
+  const links = [
+    ["Live site", liveUrl],
+    ["Source code", sourceUrl],
+    ["How I built it", writeupUrl],
+  ].filter(([, url]) => url);
+
   return (
     <article className="card">
+      <h3 className="card__heading">
+        <span className="card__title">{title}</span> ({numericDates(dates)})
+      </h3>
       <div className="card__body">
-        <header className="card__strip">
-          <h3 className="card__title">{title}</h3>
-          <p className="card__dates">{numericDates(dates)}</p>
-        </header>
+        {links.length > 0 && (
+          <p className="card__strip">
+            {links.map(([label, url]) => (
+              <a key={label} href={url} target="_blank" rel="noreferrer">
+                {label}
+              </a>
+            ))}
+          </p>
+        )}
         {videoUrl ? (
           <CardVideo title={title} videoUrl={videoUrl} posterUrl={imageUrl} />
         ) : (

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Card row preview</title>
-    <!-- Every version shows only the first three tags.
+    <!-- Every version shows the original six tags.
          Dev-only: shows My Work with three cards per row. ?v=2 halves the cards; ?v=3 is in between; ?v=4 to ?v=6 widen the gap; ?v=7 and ?v=8 add space under the title; ?v=9 to ?v=11 fit the tags on two rows; ?v=12 swaps the status dots for image buttons; ?v=13 doubles them; ?v=14 and ?v=15 use the stepped buttons; ?v=16 to ?v=19 the outlined ones; ?v=20 and ?v=21 the round outlined ones; ?v=22 puts the dates where the status label is, with no dot.
          The production build does not include this file. -->
     <style>
@@ -139,6 +139,51 @@
         // 29: the same as 28, with no links.
       };
       STYLES[29] = STYLES[28] + ".card__links { display: none; }";
+      // The links in one row above each card (30).
+      STYLES[30] = `
+        .card__above { display: flex; justify-content: center; gap: 16px; margin: 0 0 8px; font-size: 14px; }
+      `;
+      // The links below the tags, as plain lavender links (31).
+      STYLES[31] = STYLES[30] + `
+        .card__above { margin: 8px 0 0; }
+        .page .card__above a { color: #6a4c93; text-decoration: none; }
+      `;
+      // Name and date above the card, links in a strip under the description (32).
+      STYLES[32] = `
+        .card__strip { display: none; }
+        .card__heading { margin: 0 0 8px; font-size: 14px; }
+        .card__heading strong { font-size: 15px; }
+        .page .card__description { flex: 1; }
+        .card__above { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; margin: 0; padding: 10px 6px; font-size: 13px; white-space: nowrap; background: var(--color-navbar); border-top: 1px solid var(--color-border); }
+      `;
+      // The links take the place of the title and date in the top strip (33).
+      STYLES[33] = `
+        .card__strip .card__title, .card__strip .card__dates { display: none; }
+        .card__strip { justify-content: center; padding: 10px 6px; }
+        .card__heading { margin: 0 0 8px; font-size: 14px; }
+        .card__heading strong { font-size: 15px; }
+        .card__above { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; margin: 0; font-size: 13px; white-space: nowrap; }
+      `;
+      // The page no longer draws links, so they are added from the data file.
+      const addLinks = async (doc) => {
+        const { work } = await (await fetch("data/portfolio.template.json")).json();
+        const month = (text) => String("JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(text) / 3 + 1).padStart(2, "0");
+        for (const card of doc.querySelectorAll(".card")) {
+          if (card.querySelector(".card__above")) continue;
+          const shown = card.querySelector(".card__dates").textContent;
+          const data = Object.values(work).flat().find((item) =>
+            item.dates.replace(/(\d{4}) (\w{3})/g, (all, year, name) => `${month(name)}/${year}`) === shown);
+          const row = Object.assign(doc.createElement("p"), { className: "card__above" });
+          for (const [label, url] of [["Live site", data.liveUrl], ["Source code", data.sourceUrl], ["How I built it", data.writeupUrl]]) {
+            if (url) row.append(Object.assign(doc.createElement("a"), { textContent: label, href: url, target: "_blank", rel: "noreferrer" }));
+          }
+          // Checked again, as another run may have added it while the data loaded.
+          if (!card.querySelector(".card__above")) if (version === "31") card.append(row);
+          else if (version === "32") card.querySelector(".card__body").append(row);
+          else if (version === "33") card.querySelector(".card__strip").append(row);
+          else card.prepend(row);
+        }
+      };
       const version = new URLSearchParams(location.search).get("v");
       const frame = document.querySelector("iframe");
 
@@ -146,10 +191,27 @@
         const doc = frame.contentDocument;
         // The tag experiments (9 to 11) also center the tags.
         const centered = Number(version) >= 9 ? ".card__tags { justify-content: center; }" : "";
-        doc.head.append(Object.assign(doc.createElement("style"), { textContent: (STYLES[version] ?? "") + centered + ".card__tags li:nth-child(n + 4) { display: none; }" }));
+        doc.head.append(Object.assign(doc.createElement("style"), { textContent: (STYLES[version] ?? "") + centered }));
         // Repeats each section's card until the row has three, including
         // after moving between pages.
         const fill = () => {
+          if (["30", "31", "32", "33"].includes(version)) addLinks(doc);
+          if (version === "32" || version === "33") {
+            for (const card of doc.querySelectorAll(".card")) {
+              if (card.querySelector(".card__heading")) continue;
+              const name = Object.assign(doc.createElement("strong"), { textContent: card.querySelector(".card__title").textContent });
+              const heading = Object.assign(doc.createElement("p"), { className: "card__heading" });
+              heading.append(name, ` (${card.querySelector(".card__dates").textContent})`);
+              card.prepend(heading);
+            }
+          }
+          // The page shows three tags; this puts the other three back.
+          for (const list of doc.querySelectorAll(".card__tags")) {
+            for (const tag of ["Cloud Host", "Testing Tool", "CI/CD Tool"]) {
+              if ([...list.children].some((item) => item.textContent === tag)) continue;
+              list.append(Object.assign(doc.createElement("li"), { textContent: tag }));
+            }
+          }
           if (version === "29") {
             for (const title of doc.querySelectorAll(".work h2")) {
               if (title.textContent !== "Full-Stack Projects") title.textContent = "Full-Stack Projects";

@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Frontend experiments</title>
-    <!-- Dev-only: open /experimental.html while "npm run dev" is running.
+    <!-- "Try it live" must link to a saved copy in experiments/frozen/, never to
+         the real page, which changes under old experiments.
+         Dev-only: open /experimental.html while "npm run dev" is running.
          The production build does not include this file or experiments/.
          Add each new experiment as its own <section>, newest first. -->
     <style>
@@ -34,65 +36,35 @@
   </head>
   <body>
     <h1>Frontend experiments</h1>
+    <p>Every experiment below shows the original six tags.</p>
     <section>
-      <h2>6. Tags beneath the card, no links</h2>
+      <h2>3. Links in the title strip</h2>
       <p>
-        The same as 5, with every link below the cards removed and the title changed to "Full-Stack Projects". Status: chosen, now on the My Work page.
-        <a href="cards-preview.html?v=29">Try it live</a>.
+        "Project title (date)" above each card, and the three links in the title strip. Status: chosen, now on the My Work page.
+        <a href="experiments/frozen/links-in-title-strip.html">Try it live</a>.
       </p>
-      <a href="experiments/tags-below-no-links.png">
-        <img src="experiments/tags-below-no-links.png" alt="Cards with tags beneath and no links" />
+      <a href="experiments/links-in-title-strip.png">
+        <img src="experiments/links-in-title-strip.png" alt="Cards with name and date above and links in the top strip" />
       </a>
     </section>
     <section>
-      <h2>5. Tags beneath the card</h2>
+      <h2>2. Name and date above, links in a strip</h2>
       <p>
-        The tags move out of the card and sit between it and the links. "Live site" is a plain link like "Source code".
-        <a href="cards-preview.html?v=28">Try it live</a>.
+        "Project title (date)" sits above each card, and the links move to a strip under the description.
+        <a href="experiments/frozen/title-above-links-strip.html">Try it live</a>.
       </p>
-      <a href="experiments/tags-below-card.png">
-        <img src="experiments/tags-below-card.png" alt="Cards with tags beneath them" />
-      </a>
-    </section>
-    <p>Every experiment below shows three tags per card.</p>
-    <section>
-      <h2>4. Dates between the card and the links</h2>
-      <p>
-        Dates sit centered below each card, above the links.
-        <a href="cards-preview.html?v=27">Try it live</a>.
-      </p>
-      <a href="experiments/dates-below-card.png">
-        <img src="experiments/dates-below-card.png" alt="Cards with centered dates between card and links" />
+      <a href="experiments/title-above-links-strip.png">
+        <img src="experiments/title-above-links-strip.png" alt="Cards with name and date above and links in a strip" />
       </a>
     </section>
     <section>
-      <h2>3. Dates above the card</h2>
+      <h2>1. Links above the card</h2>
       <p>
-        Dates move out of the top strip and sit centered above each card, at 16px (was 13px).
-        <a href="cards-preview.html?v=26">Try it live</a>.
+        "Live site", "Source code" and "How I built it" in one row above each card.
+        <a href="experiments/frozen/links-above-card.html">Try it live</a>.
       </p>
-      <a href="experiments/dates-above-card.png">
-        <img src="experiments/dates-above-card.png" alt="Cards with centered dates above them" />
-      </a>
-    </section>
-    <section>
-      <h2>2. Numeric dates</h2>
-      <p>
-        Dates stay at the top right, written as month/year, at 14px (was 12px). "Present" stays a word. Status: chosen, now on My Work.
-        <a href="cards-preview.html?v=25">Try it live</a>.
-      </p>
-      <a href="experiments/dates-numeric.png">
-        <img src="experiments/dates-numeric.png" alt="Cards with numeric dates at the top right" />
-      </a>
-    </section>
-    <section>
-      <h2>1. Dates between the video and the description</h2>
-      <p>
-        The dates move out of the top strip into a centered row under the video.
-        <a href="cards-preview.html?v=24">Try it live</a>.
-      </p>
-      <a href="experiments/dates-under-video.png">
-        <img src="experiments/dates-under-video.png" alt="Cards with centered dates under the video" />
+      <a href="experiments/links-above-card.png">
+        <img src="experiments/links-above-card.png" alt="Cards with a row of links above each" />
       </a>
     </section>
   </body>

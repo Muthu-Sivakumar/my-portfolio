@@ -24,7 +24,7 @@ const cardChecks = {
   descriptionPhrase: (v) => isNonEmptyString(v) && wordCount(v) >= 2 && wordCount(v) <= 3,
   description: isNonEmptyString,
   status: (v) => ["live", "in-progress", "completed"].includes(v),
-  tags: (v) => Array.isArray(v) && v.length > 0 && v.length <= 3 && v.every(isNonEmptyString),
+  tags: (v) => Array.isArray(v) && v.length > 0 && v.length <= 6 && v.every(isNonEmptyString),
 };
 
 // Links are left out until they have somewhere to go.
