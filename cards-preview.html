@@ -249,6 +249,13 @@
           else card.prepend(row);
         }
       };
+      // 50 and 51 label the missing live site. The label sits over the unseen
+      // "Live site", so the other two links stay where they are.
+      STYLES[50] = STYLES[51] = `
+        .card__na { position: relative; font-weight: 700; }
+        .card__na span { visibility: hidden; }
+        .card__na::after { content: attr(data-label); position: absolute; left: 50%; transform: translateX(-50%); font-weight: 400; color: #4f4457; text-decoration: underline; }
+      `;
       const version = new URLSearchParams(location.search).get("v");
       const frame = document.querySelector("iframe");
 
@@ -336,6 +343,19 @@
             }
           }
           // The real project names and dates, left to right (44).
+          if (version === "50" || version === "51") {
+            const names = { "Write-up": "Writeup" };
+            for (const item of doc.querySelectorAll(".card__strip > *")) {
+              if (names[item.textContent]) item.textContent = names[item.textContent];
+            }
+            for (const blank of doc.querySelectorAll(".card__blank")) {
+              if (blank.textContent !== "Live site") continue;
+              blank.className = "card__na";
+              blank.removeAttribute("aria-hidden");
+              blank.dataset.label = version === "50" ? "N/A" : "Link N/A";
+              blank.replaceChildren(Object.assign(doc.createElement("span"), { textContent: "Live site" }));
+            }
+          }
           if (["44", "48", "49"].includes(version)) {
             const projects = [["T&H Games", "11/2026 - Present"], ["Living Ground Up", "07/2026 - Present"], ["Wardenfall", "11/2026 - 12/2026"]];
             doc.querySelectorAll(".card").forEach((card, place) => {

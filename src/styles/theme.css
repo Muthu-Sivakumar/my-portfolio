@@ -5,6 +5,7 @@
   --color-navbar: #cdbfd6;
   --color-description: #ddd3e3;
   --color-text: #231a2b;
+  --color-muted: #4f4457;
   --color-border: #231a2b;
   /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
   --background-image:
@@ -265,6 +266,25 @@ html {
 .card__blank {
   font-weight: 700;
   visibility: hidden;
+}
+
+/* Takes the width of "Live site", with "Link N/A" centered over it. */
+.card__na {
+  position: relative;
+  font-weight: 700;
+}
+
+.card__na > :first-child {
+  visibility: hidden;
+}
+
+.card__na > :last-child {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 400;
+  text-decoration: underline;
+  color: var(--color-muted);
 }
 
 /* The still image or video at the top of the card. */

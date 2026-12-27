@@ -35,7 +35,7 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
   - 300px wide, 3px border, 22px rounded corners; rows wrap and are centered, 48px between cards and 32px between rows.
   - 32px between the "Full-Stack Projects" heading and the first row.
   - Above the card: the project title in bold 17px, then the numeric dates in brackets at 16px.
-  - Top strip lilac (`#cdbfd6`): the "Live site", "Source code" and "Write-up" links, with equal gaps between and around them. A missing link leaves its place blank.
+  - Top strip lilac (`#cdbfd6`): the "Live site", "Source code" and "Writeup" links, with equal gaps between and around them. Without a live site, its place reads "Link N/A", underlined, not bold, in muted `#4f4457`. Any other missing link leaves its place blank.
   - Media 4:3, with a see-through circle holding the play or pause symbol. No other hover effect.
   - Description box muted lavender (`#ddd3e3`).
   - Below the card: up to six tags as outlined pills, centered, on two rows.

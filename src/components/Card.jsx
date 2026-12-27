@@ -24,11 +24,12 @@ function CardImage({ title, imageUrl }) {
 export default function Card({ card }) {
   const { title, dates, imageUrl, videoUrl, descriptionPhrase, description, tags } = card;
   const { liveUrl, sourceUrl, writeupUrl } = card;
-  // Every card has the same three places; a link without a URL leaves its place blank.
+  // Every card has the same three places. Without a live site the first says so;
+  // any other link without a URL leaves its place blank.
   const links = [
     ["Live site", liveUrl],
     ["Source code", sourceUrl],
-    ["Write-up", writeupUrl],
+    ["Writeup", writeupUrl],
   ];
 
   return (
@@ -43,6 +44,12 @@ export default function Card({ card }) {
               <a key={label} href={url} target="_blank" rel="noreferrer">
                 {label}
               </a>
+            ) : label === "Live site" ? (
+              // "Link N/A" sits over the unseen label, so the other links stay put.
+              <span key={label} className="card__na">
+                <span aria-hidden="true">{label}</span>
+                <span>Link N/A</span>
+              </span>
             ) : (
               <span key={label} className="card__blank" aria-hidden="true">
                 {label}
