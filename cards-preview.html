@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Card row preview</title>
-    <!-- Dev-only: shows My Work with three cards per row. ?v=2 halves the cards; ?v=3 is in between; ?v=4 to ?v=6 widen the gap; ?v=7 and ?v=8 add space under the title; ?v=9 to ?v=11 fit the tags on two rows; ?v=12 swaps the status dots for image buttons; ?v=13 doubles them; ?v=14 and ?v=15 use the stepped buttons; ?v=16 to ?v=19 the outlined ones; ?v=20 and ?v=21 the round outlined ones; ?v=22 puts the dates where the status label is, with no dot.
+    <!-- Every version shows only the first three tags.
+         Dev-only: shows My Work with three cards per row. ?v=2 halves the cards; ?v=3 is in between; ?v=4 to ?v=6 widen the gap; ?v=7 and ?v=8 add space under the title; ?v=9 to ?v=11 fit the tags on two rows; ?v=12 swaps the status dots for image buttons; ?v=13 doubles them; ?v=14 and ?v=15 use the stepped buttons; ?v=16 to ?v=19 the outlined ones; ?v=20 and ?v=21 the round outlined ones; ?v=22 puts the dates where the status label is, with no dot.
          The production build does not include this file. -->
     <style>
       html,
@@ -110,6 +111,24 @@
           .card__status--in-progress::before { background-image: url("experiments/status-ring-in-progress.png"); }
         `,
         // 22, dates in place of the status label, is now the site itself.
+        // The dates centered between the video and the description.
+        24: `
+          .card__strip .card__dates { display: none; }
+          .card__body > .card__dates { padding: 8px 14px 0; text-align: center; font-size: 13px; background: var(--color-description); }
+          .page .card__description { padding-top: 6px; }
+        `,
+        // Numeric dates; the script below rewrites the text.
+        25: ".card__strip .card__dates { font-size: 14px; }",
+        // The dates centered above the card.
+        26: `
+          .card__strip .card__dates { display: none; }
+          .card > .card__dates { margin-bottom: 6px; font-size: 16px; }
+        `,
+        // The dates centered below the card, above the links.
+        27: `
+          .card__strip .card__dates { display: none; }
+          .card > .card__dates { margin-top: 8px; font-size: 13px; }
+        `,
       };
       const version = new URLSearchParams(location.search).get("v");
       const frame = document.querySelector("iframe");
@@ -118,10 +137,42 @@
         const doc = frame.contentDocument;
         // The tag experiments (9 to 11) also center the tags.
         const centered = Number(version) >= 9 ? ".card__tags { justify-content: center; }" : "";
-        doc.head.append(Object.assign(doc.createElement("style"), { textContent: (STYLES[version] ?? "") + centered }));
+        doc.head.append(Object.assign(doc.createElement("style"), { textContent: (STYLES[version] ?? "") + centered + ".card__tags li:nth-child(n + 4) { display: none; }" }));
         // Repeats each section's card until the row has three, including
         // after moving between pages.
         const fill = () => {
+          if (version === "27") {
+            for (const card of doc.querySelectorAll(".card")) {
+              if (card.querySelector(":scope > .card__dates")) continue;
+              // A copy, so React keeps the original it manages.
+              card.querySelector(".card__links").before(card.querySelector(".card__dates").cloneNode(true));
+            }
+          }
+          if (version === "26") {
+            for (const card of doc.querySelectorAll(".card")) {
+              if (card.querySelector(":scope > .card__dates")) continue;
+              // A copy, so React keeps the original it manages.
+              card.prepend(card.querySelector(".card__dates").cloneNode(true));
+            }
+          }
+          if (version === "25") {
+            const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+            for (const dates of doc.querySelectorAll(".card__dates")) {
+              // "2024 Mar" becomes "03/2024"; "Present" has no match and stays.
+              const text = dates.textContent.replace(/(\d{4}) ([A-Z][a-z]{2})/g,
+                (all, year, month) => `${String(months.indexOf(month) + 1).padStart(2, "0")}/${year}`);
+              // Only on a difference, or the observer would call this forever.
+              if (dates.textContent !== text) dates.textContent = text;
+            }
+          }
+          if (version === "24") {
+            for (const card of doc.querySelectorAll(".card")) {
+              if (card.querySelector(".card__body > .card__dates")) continue;
+              // A copy, so React keeps the original it manages.
+              const dates = card.querySelector(".card__dates").cloneNode(true);
+              card.querySelector(".card__description").before(dates);
+            }
+          }
           for (const row of doc.querySelectorAll(".work__cards")) {
             while (row.children.length > 0 && row.children.length < 3) {
               const copy = row.firstElementChild.cloneNode(true);

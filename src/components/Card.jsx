@@ -1,6 +1,14 @@
 import { useState } from "react";
 import CardVideo from "./CardVideo.jsx";
 
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+
+// "2024 Mar - Present" is shown as "03/2024 - Present".
+const numericDates = (dates) =>
+  dates.replace(/(\d{4}) ([A-Z][a-z]{2})/g, (all, year, month) =>
+    `${String(MONTHS.indexOf(month) + 1).padStart(2, "0")}/${year}`,
+  );
+
 // A still image for a card without a video, or a blank box if that is missing.
 function CardImage({ title, imageUrl }) {
   const [missing, setMissing] = useState(false);
@@ -27,7 +35,7 @@ export default function Card({ card }) {
       <div className="card__body">
         <header className="card__strip">
           <h3 className="card__title">{title}</h3>
-          <p className="card__dates">{dates}</p>
+          <p className="card__dates">{numericDates(dates)}</p>
         </header>
         {videoUrl ? (
           <CardVideo title={title} videoUrl={videoUrl} posterUrl={imageUrl} />

@@ -34,129 +34,45 @@
   </head>
   <body>
     <h1>Frontend experiments</h1>
+    <p>Every experiment below shows three tags per card.</p>
     <section>
-      <h2>12. Dates in place of the status label</h2>
+      <h2>4. Dates between the card and the links</h2>
       <p>
-        The dates replace the status label and its dot, and the links move up. Status: chosen, now on My Work.
-        <a href="cards-preview.html?v=22">Try it live</a>.
+        Dates sit centered below each card, above the links.
+        <a href="cards-preview.html?v=27">Try it live</a>.
       </p>
-      <a href="experiments/dates-in-strip.png">
-        <img src="experiments/dates-in-strip.png" alt="Cards with dates at the top right" />
+      <a href="experiments/dates-below-card.png">
+        <img src="experiments/dates-below-card.png" alt="Cards with centered dates between card and links" />
       </a>
     </section>
     <section>
-      <h2>11. Status: round outlined buttons</h2>
+      <h2>3. Dates above the card</h2>
       <p>
-        Your round buttons with an outline. The shape is 9px wide, so 9px and 18px keep every pixel even.
-        Try it live: <a href="cards-preview.html?v=20">9px</a>, <a href="cards-preview.html?v=21">18px</a>.
+        Dates move out of the top strip and sit centered above each card, at 16px (was 13px).
+        <a href="cards-preview.html?v=26">Try it live</a>.
       </p>
-      <p>As seen on a high-resolution screen, enlarged 2x. Left to right: current, 9px, 18px.</p>
-      <img src="experiments/status-compare-ring.png" alt="Current status dots beside the round outlined buttons" />
-    </section>
-    <section>
-      <h2>10. Status: outlined buttons, four sizes</h2>
-      <p>
-        Your outlined buttons with hard pixel edges. The shape is 11px wide, so 11px and 22px keep every pixel even.
-        Try it live: <a href="cards-preview.html?v=16">9px</a>, <a href="cards-preview.html?v=17">11px</a>,
-        <a href="cards-preview.html?v=18">18px</a>, <a href="cards-preview.html?v=19">22px</a>.
-      </p>
-      <p>As seen on a high-resolution screen, enlarged 2x. Left to right: current, 9px, 11px, 18px, 22px.</p>
-      <img src="experiments/status-compare-outline.png" alt="Current status dots beside the outlined buttons at four sizes" />
-    </section>
-    <section>
-      <h2>9. Status: stepped buttons, 18px</h2>
-      <p>
-        Your second pair of buttons at 18px, with hard pixel edges. <a href="cards-preview.html?v=15">Try it live</a>.
-      </p>
-      <p>Close-up, 4x: current on the left, new on the right.</p>
-      <img src="experiments/status-compare-cross-18.png" alt="Current status dots beside the stepped buttons at 18px" />
-      <p></p>
-      <a href="experiments/status-buttons-cross-18.png">
-        <img src="experiments/status-buttons-cross-18.png" alt="Status: stepped buttons, 18px" />
+      <a href="experiments/dates-above-card.png">
+        <img src="experiments/dates-above-card.png" alt="Cards with centered dates above them" />
       </a>
     </section>
     <section>
-      <h2>8. Status: stepped buttons, 9px</h2>
+      <h2>2. Numeric dates</h2>
       <p>
-        Your second pair of buttons at 9px, with hard pixel edges. <a href="cards-preview.html?v=14">Try it live</a>.
+        Dates stay at the top right, written as month/year, at 14px (was 12px). "Present" stays a word. Status: chosen, now on My Work.
+        <a href="cards-preview.html?v=25">Try it live</a>.
       </p>
-      <p>Close-up, 4x: current on the left, new on the right.</p>
-      <img src="experiments/status-compare-cross-9.png" alt="Current status dots beside the stepped buttons at 9px" />
-      <p></p>
-      <a href="experiments/status-buttons-cross-9.png">
-        <img src="experiments/status-buttons-cross-9.png" alt="Status: stepped buttons, 9px" />
+      <a href="experiments/dates-numeric.png">
+        <img src="experiments/dates-numeric.png" alt="Cards with numeric dates at the top right" />
       </a>
     </section>
     <section>
-      <h2>7. Status: new dot buttons, double size</h2>
+      <h2>1. Dates between the video and the description</h2>
       <p>
-        The same buttons at 18px instead of 9px, with hard pixel edges. <a href="cards-preview.html?v=13">Try it live</a>.
+        The dates move out of the top strip into a centered row under the video.
+        <a href="cards-preview.html?v=24">Try it live</a>.
       </p>
-      <p>Close-up, 4x: current on the left, new on the right.</p>
-      <img src="experiments/status-compare-double.png" alt="Current status dots beside the double-size buttons" />
-      <p></p>
-      <a href="experiments/status-buttons-double.png">
-        <img src="experiments/status-buttons-double.png" alt="Status: double-size dot buttons" />
-      </a>
-    </section>
-    <section>
-      <h2>6. Status: new dot buttons</h2>
-      <p>
-        Your green and blue buttons in place of the "Live" and "In progress" dots, at the same 9px size, with hard pixel edges.
-        <a href="cards-preview.html?v=12">Try it live</a>.
-      </p>
-      <p>Close-up, 4x: current on the left, new on the right.</p>
-      <img src="experiments/status-compare.png" alt="Current status dots beside the new buttons" />
-      <p></p>
-      <a href="experiments/status-buttons.png">
-        <img src="experiments/status-buttons.png" alt="Status: new dot buttons" />
-      </a>
-    </section>
-    <section>
-      <h2>5. Tags: smaller, all six</h2>
-      <p>
-        Tags centered. Tag text reduced from 12px to 10px, with much tighter padding. Card stays 240px. <a href="cards-preview.html?v=11">Try it live</a>.
-      </p>
-      <a href="experiments/tags-smaller.png">
-        <img src="experiments/tags-smaller.png" alt="Tags: smaller, all six" />
-      </a>
-    </section>
-    <section>
-      <h2>4. Tags: four instead of six</h2>
-      <p>
-        Tags centered. The last two tags are removed. Card stays 240px and tag text 12px. <a href="cards-preview.html?v=10">Try it live</a>.
-      </p>
-      <a href="experiments/tags-four.png">
-        <img src="experiments/tags-four.png" alt="Tags: four instead of six" />
-      </a>
-    </section>
-    <section>
-      <h2>3. Tags: wider cards</h2>
-      <p>
-        Tags centered. Cards 25% wider (300px instead of 240px), with all six tags at 12px. The tag padding is also 2px tighter on each side. Status: chosen, now on My Work. <a href="cards-preview.html?v=9">Try it live</a>.
-      </p>
-      <a href="experiments/tags-wider.png">
-        <img src="experiments/tags-wider.png" alt="Tags: wider cards" />
-      </a>
-    </section>
-    <section>
-      <h2>2. My Work: 32px under the title</h2>
-      <p>
-        The space between "My Work" and the cards raised 100%, from 16px to 32px. The one project card is
-        repeated to fill the row. Status: chosen, now on My Work. <a href="cards-preview.html?v=8">Try it live</a>.
-      </p>
-      <a href="experiments/cards-title-gap-32.png">
-        <img src="experiments/cards-title-gap-32.png" alt="32px between the title and the cards" />
-      </a>
-    </section>
-    <section>
-      <h2>1. My Work: 24px under the title</h2>
-      <p>
-        The space between "My Work" and the cards raised 50%, from 16px to 24px. The one project card is
-        repeated to fill the row. <a href="cards-preview.html?v=7">Try it live</a>.
-      </p>
-      <a href="experiments/cards-title-gap-24.png">
-        <img src="experiments/cards-title-gap-24.png" alt="24px between the title and the cards" />
+      <a href="experiments/dates-under-video.png">
+        <img src="experiments/dates-under-video.png" alt="Cards with centered dates under the video" />
       </a>
     </section>
   </body>

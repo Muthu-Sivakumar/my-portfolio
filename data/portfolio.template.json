@@ -31,7 +31,7 @@
         "videoUrl": "videos/work/placeholder.webm",
         "descriptionPhrase": "Short Phrase Here",
         "description": "One or two sentences in plain language describing what the project does and why it matters.",
-        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "tags": ["Language", "Framework", "Database"],
         "liveUrl": "https://example.com/project-one",
         "sourceUrl": "https://github.com/your-username/project-one",
         "writeupUrl": "https://example.com/project-one/how-i-built-it"
@@ -45,7 +45,7 @@
         "videoUrl": "videos/work/placeholder.webm",
         "descriptionPhrase": "Short Phrase Here",
         "description": "One or two sentences in plain language describing what the project does and why it matters.",
-        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "tags": ["Language", "Framework", "Database"],
         "sourceUrl": "https://github.com/your-username/project-two",
         "writeupUrl": "https://example.com/project-two/how-i-built-it"
       },
@@ -57,7 +57,7 @@
         "imageUrl": "images/work/project-three.png",
         "descriptionPhrase": "Short Phrase Here",
         "description": "One or two sentences in plain language describing what the project does and why it matters.",
-        "tags": ["Language", "Framework", "Database", "Cloud Host", "Testing Tool", "CI/CD Tool"],
+        "tags": ["Language", "Framework", "Database"],
         "sourceUrl": "https://github.com/your-username/project-three",
         "writeupUrl": "https://example.com/project-three/how-i-built-it"
       }

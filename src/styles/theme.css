@@ -3,6 +3,7 @@
   --color-background: #ab9db1;
   --color-surface: #ede7f0;
   --color-navbar: #cdbfd6;
+  --color-description: #ddd3e3;
   --color-text: #231a2b;
   --color-border: #231a2b;
   /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
@@ -247,7 +248,7 @@ html {
 .card__dates {
   flex-shrink: 0;
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* The still image or video at the top of the card. */
@@ -306,7 +307,7 @@ html {
   padding: 11px 14px;
   font-size: 14px;
   line-height: 1.45;
-  background: #fff;
+  background: var(--color-description);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -319,6 +320,7 @@ html {
   padding: 10px 12px;
   list-style: none;
   font-size: 12px;
+  background: var(--color-description);
 }
 
 .card__tags li {
@@ -394,15 +396,4 @@ html {
 
   .navbar {
     padding: 0 18px 18px;
-  }
-  /* Tighter, so the tags still fit on two rows in a narrow card. */
-  .card__tags {
-    gap: 4px;
-    padding: 10px 6px;
-    font-size: 11px;
-  }
-
-  .card__tags li {
-    padding: 1px 5px;
-  }
-}
+  }}
