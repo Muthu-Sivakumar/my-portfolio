@@ -221,6 +221,14 @@
         }
         @media (max-width: 340px) { .card__title { display: block; } }
       `;
+      // As 48, with the navbar under the title up to 800px instead of 700px (49).
+      STYLES[49] = `
+        @media (max-width: 800px) {
+          .frame { grid-template-columns: minmax(0, 1fr); }
+          .header { justify-content: center; padding: 22px 24px 12px; }
+          .navbar { justify-content: center; padding: 0 10px 18px; }
+        }
+      `;
       // The page no longer draws links, so they are added from the data file.
       const addLinks = async (doc) => {
         const { work } = await (await fetch("data/portfolio.template.json")).json();
@@ -326,6 +334,35 @@
               const dates = card.querySelector(".card__dates").cloneNode(true);
               card.querySelector(".card__description").before(dates);
             }
+          }
+          // The real project names and dates, left to right (44).
+          if (["44", "48", "49"].includes(version)) {
+            const projects = [["T&H Games", "11/2026 - Present"], ["Living Ground Up", "07/2026 - Present"], ["Wardenfall", "11/2026 - 12/2026"]];
+            doc.querySelectorAll(".card").forEach((card, place) => {
+              const title = card.querySelector(".card__title");
+              const dates = card.querySelector(".card__dates");
+              const [name, range] = projects[place];
+              const text = [
+                "A platform where users can play games on the browser. Runs on a subscription model with weekly game drops.",
+                "My personal blog site where I share my thoughts on independence and what makes a joyful life.",
+                "A 2D platform game. Also my first experience with game development and modern coding agents.",
+              ][place];
+              const description = card.querySelector(".card__description");
+              // 48 has shorter descriptions, each with a bold lead-in.
+              const [lead, rest] = [
+                ["Gaming platform:", "Users access fresh weekly games on the browser for $4/mo."],
+                ["Blog site:", "My space where I share my thoughts on independence and what makes a joyful life."],
+                ["2D platformer:", "Survive as long as you can! Users can customize their gameplay with different classes, skills, and items."],
+              ][place];
+              const wanted = version >= "48" ? `${lead} ${rest}` : text;
+              if (description.textContent !== wanted) {
+                if (version >= "48") description.replaceChildren(Object.assign(doc.createElement("strong"), { textContent: lead }), ` ${rest}`);
+                else description.textContent = text;
+              }
+              // Only on a difference, or the observer would call this forever.
+              if (title.textContent !== name) title.textContent = name;
+              if (dates.textContent !== `(${range})`) dates.textContent = `(${range})`;
+            });
           }
           for (const row of doc.querySelectorAll(".work__cards")) {
             while (row.children.length > 0 && row.children.length < 3) {

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<base href="/" />
+<title>Experiment: project-names</title>
+<style>
+/* Shared theme. Values are recorded in design-system.md. */
+:root {
+  --color-background: #ab9db1;
+  --color-surface: #ede7f0;
+  --color-navbar: #cdbfd6;
+  --color-description: #ddd3e3;
+  --color-text: #231a2b;
+  --color-border: #231a2b;
+  /* A 67.5% wash of the background color fades the tile, to reduce eye strain. */
+  --background-image:
+    linear-gradient(rgb(171 157 177 / 0.675), rgb(171 157 177 / 0.675)),
+    url("/images/background-tile-lavender.png");
+
+  --font-body: "Times New Roman", Times, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 10px;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  /* Repeated as tiles over the background color. */
+  background-image: var(--background-image);
+}
+
+/* Centers the About Me frame on the screen. Every page starts at that
+   same top. margin: auto keeps the top reachable in a small window. */
+html {
+  scrollbar-gutter: stable;
+}
+
+#root {
+  display: flex;
+  min-height: calc(100vh - 20px);
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 1140px);
+  margin: auto;
+}
+
+.stage__sizer {
+  visibility: hidden;
+}
+
+.stage__current {
+  position: absolute;
+  inset: 0 0 auto 0;
+  /* Keeps a gap under a page taller than the window. */
+  padding-bottom: 10px;
+}
+
+/* Title and navbar share the purple strip on top; the page sits below. */
+.frame {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  /* Clips the purple strip to the rounded corners. */
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 22px 0 22px 48px;
+  background: var(--color-navbar);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Pill links; the current page is filled with the text color. */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 48px;
+  background: var(--color-navbar);
+}
+
+.navbar__link {
+  white-space: nowrap;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 16px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.navbar__link:hover {
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.navbar__link.active {
+  font-weight: 700;
+  color: var(--color-surface);
+  background: var(--color-text);
+}
+
+.page {
+  grid-column: 1 / -1;
+  padding: 56px 56px 48px;
+  border-top: 1px solid var(--color-border);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.page h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 26px;
+}
+
+/* Links in page text use the text color and stay underlined. */
+.page a {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.about__section {
+  margin-bottom: 24px;
+}
+
+.about__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+/* The text column is as tall as the image: the welcome heading, then two equal
+   rows for the sections. It sits 6px lower than the top of the image. */
+.about__text {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  transform: translateY(6px);
+}
+
+/* Moves only the heading down; the sections stay where they are. */
+.about__welcome {
+  position: relative;
+  top: 6px;
+}
+
+.page .about__welcome {
+  margin-bottom: 32px;
+}
+
+.about__text .about__section,
+.about__text .about__section p:last-child {
+  margin-bottom: 0;
+}
+
+/* Keeps the sections apart when the text fills its space, as when stacked.
+   first-of-type, not first-child: the welcome heading is the first child. */
+.about__text .about__section:first-of-type {
+  /* Side by side, rests at the bottom of its row, close to the next section. */
+  align-self: end;
+  padding-bottom: 44px;
+}
+
+.about__heading {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.about__highlight {
+  font-weight: 700;
+}
+
+.about__image {
+  /* Against the right padding, so it is as far from the frame as the text. */
+  justify-self: end;
+  align-self: start;
+  width: 460px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* Crops the portrait photo mostly from the bottom, keeping the face. */
+  object-position: 50% 25%;
+  border: 3px solid var(--color-border);
+  border-radius: 28px;
+}
+
+/* My Work: cards wrap in centered rows. */
+.work h2 {
+  margin-bottom: 32px;
+}
+
+.work__section + .work__section {
+  margin-top: 40px;
+}
+
+.work__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* 32px between rows, 48px between cards side by side. */
+  gap: 32px 48px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* Grows so the tags in a row line up. */
+.card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  border: 3px solid var(--color-border);
+  border-radius: 22px;
+}
+
+/* The project name and its dates, above the card. */
+.card__heading {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Kept whole, so a long name moves all of the dates to the next line. */
+.card__dates {
+  white-space: nowrap;
+}
+
+.card__title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* The links across the top of the card, with equal gaps between and around them. */
+.page .card__strip {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 15px;
+  white-space: nowrap;
+  background: var(--color-navbar);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Takes the width of the missing link, unseen, so the others stay put. */
+.card__blank {
+  font-weight: 700;
+  visibility: hidden;
+}
+
+/* The still image or video at the top of the card. */
+.card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-background);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__video {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+}
+
+.card__video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The see-through play or pause symbol over the middle of the video. */
+.card__symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(35 26 43 / 0.55);
+  transition: opacity 0.3s;
+}
+
+.card__symbol svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+.card__video--playing .card__symbol {
+  opacity: 0;
+}
+
+.page .card__description {
+  flex: 1;
+  margin: 0;
+  padding: 11px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  background: var(--color-description);
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.card__tags li {
+  padding: 1px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+/* Narrower windows are too tight for the text to sit beside the image. */
+@media (max-width: 1000px) {
+  .about__split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about__text {
+    grid-template-rows: auto;
+    transform: none;
+  }
+
+  .about__welcome {
+    top: 0;
+  }
+
+  /* Stacked under the text, the image is centered. */
+  .about__image {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 40px 32px;
+  }
+}
+
+/* On phones the title sits above the navbar. */
+@media (max-width: 700px) {
+  .frame {
+    /* minmax lets the column shrink below a card's width. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Centered, so a title that wraps leaves no gap on one side. */
+  .header {
+    justify-content: center;
+    padding: 22px 24px 12px;
+    text-align: center;
+  }
+
+  .navbar {
+    justify-content: center;
+    padding: 0 10px 18px;
+  }
+
+  .navbar__link {
+    padding: 10px 14px;
+  }
+
+  .page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Smaller, so the three links fit in a narrow card. */
+  .page .card__strip {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .page .card__strip {
+    font-size: 12px;
+  }
+}
+
+.card__tags { justify-content: center; }
+</style>
+</head>
+<body>
+<div id="root"><div class="stage"><div class="stage__sizer" aria-hidden="true" inert=""><div class="frame"><header class="header"><h1>Muthuraman Sivakumar's Portfolio</h1></header><nav class="navbar"><a class="navbar__link" data-discover="true">About</a><a aria-current="page" class="navbar__link active" data-discover="true">My Work</a><a class="navbar__link" data-discover="true">Contact</a></nav><main class="page"><div class="about"><div class="about__split"><div class="about__text"><h2 class="about__welcome">Welcome!</h2><section class="about__section"><h3 class="about__heading">Myself</h3><p>Hello! My name is Muthu. I graduated from UT Dallas in December 2026 with a Bachelor's in Information Technology and Systems. I'm located in Dallas, TX and am looking for full-stack SWE roles.</p></section><section class="about__section"><h3 class="about__heading">Portfolio</h3><p>This portfolio covers my full-stack experience. This includes a gaming platform I'm solo developing, an AI-engineered game, and a personal blog site. Click <a href="#/work" data-discover="true">here</a> to see more.</p></section></div><img class="about__image" alt="Muthuraman Sivakumar" src="images/about.jpg"></div></div></main></div></div><div class="stage__current"><div class="frame"><header class="header"><h1>Muthuraman Sivakumar's Portfolio</h1></header><nav class="navbar"><a class="navbar__link" data-discover="true">About</a><a aria-current="page" class="navbar__link active" data-discover="true">My Work</a><a class="navbar__link" data-discover="true">Contact</a></nav><main class="page"><div class="work"><h2>Full-Stack Projects</h2><section class="work__section"><div class="work__cards"><article class="card"><h3 class="card__heading"><span class="card__title">T&amp;H Games</span> <span class="card__dates">(11/2026 - Present)</span></h3><div class="card__body"><p class="card__strip"><span class="card__blank" aria-hidden="true">Live site</span><a href="https://github.com/your-username/project-two" target="_blank" rel="noreferrer">Source code</a><a href="https://example.com/project-two/how-i-built-it" target="_blank" rel="noreferrer">Write-up</a></p><button type="button" class="card__media card__video card__video--idle" aria-label="Play the preview of Project Title"><video src="videos/work/placeholder.webm" poster="images/work/project-two.png" preload="none" playsinline="" muted=""></video><span class="card__symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"></path></svg></span></button><p class="card__description">A platform where users can play games on the browser. Runs on a subscription model with weekly game drops.</p></div><ul class="card__tags"><li>Language</li><li>Framework</li><li>Database</li><li>Cloud Host</li><li>Testing Tool</li><li>CI/CD Tool</li></ul></article><article class="card"><h3 class="card__heading"><span class="card__title">Living Ground Up</span> <span class="card__dates">(07/2026 - Present)</span></h3><div class="card__body"><p class="card__strip"><a href="https://example.com/project-one" target="_blank" rel="noreferrer">Live site</a><a href="https://github.com/your-username/project-one" target="_blank" rel="noreferrer">Source code</a><a href="https://example.com/project-one/how-i-built-it" target="_blank" rel="noreferrer">Write-up</a></p><button type="button" class="card__media card__video card__video--idle" aria-label="Play the preview of Project Title"><video src="videos/work/placeholder.webm" poster="images/work/project-one.png" preload="none" playsinline="" muted=""></video><span class="card__symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"></path></svg></span></button><p class="card__description">My personal blog site where I share my thoughts on independence and what makes a joyful life.</p></div><ul class="card__tags"><li>Language</li><li>Framework</li><li>Database</li><li>Cloud Host</li><li>Testing Tool</li><li>CI/CD Tool</li></ul></article><article class="card"><h3 class="card__heading"><span class="card__title">Wardenfall</span> <span class="card__dates">(11/2026 - 12/2026)</span></h3><div class="card__body"><p class="card__strip"><span class="card__blank" aria-hidden="true">Live site</span><a href="https://github.com/your-username/project-three" target="_blank" rel="noreferrer">Source code</a><a href="https://example.com/project-three/how-i-built-it" target="_blank" rel="noreferrer">Write-up</a></p><div class="card__media" aria-hidden="true"></div><p class="card__description">A 2D platform game. Also my first experience with game development and modern coding agents.</p></div><ul class="card__tags"><li>Language</li><li>Framework</li><li>Database</li><li>Cloud Host</li><li>Testing Tool</li><li>CI/CD Tool</li></ul></article></div></section></div></main></div></div></div></div>
+<script>
+for (const button of document.querySelectorAll(".card__video")) {
+  const video = button.querySelector("video");
+  const symbol = button.querySelector("path");
+  const play = symbol.getAttribute("d");
+  const show = (state) => {
+    button.className = "card__media card__video card__video--" + state;
+    symbol.setAttribute("d", state === "idle" ? play : "M6 5h4v14H6zM14 5h4v14h-4z");
+  };
+  button.onclick = () => {
+    if (video.paused) {
+      for (const other of document.querySelectorAll("video")) if (other !== video && !other.paused) other.closest("button").click();
+      video.play(); show("playing");
+    } else { video.pause(); show("paused"); }
+  };
+  video.onended = () => { video.load(); show("idle"); };
+}
+</script>
+</body>
+</html>
