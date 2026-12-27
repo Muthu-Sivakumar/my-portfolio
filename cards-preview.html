@@ -212,6 +212,15 @@
       STYLES[41] = STYLES[39] + ".page .card__description { font-size: 15px; } .page .card__tags { font-size: 13px; }";
       // As 41, but the description and tags only half a pixel larger (42).
       STYLES[42] = STYLES[39] + ".page .card__description { font-size: 14.5px; } .page .card__tags { font-size: 12.5px; }";
+      // Phone layout: less side padding, a tighter navbar, dates on their own line when very narrow (43).
+      STYLES[43] = `
+        @media (max-width: 700px) {
+          .page { padding-left: 16px; padding-right: 16px; }
+          .navbar { justify-content: center; padding-left: 10px; padding-right: 10px; }
+          .navbar__link { padding: 10px 14px; }
+        }
+        @media (max-width: 340px) { .card__title { display: block; } }
+      `;
       // The page no longer draws links, so they are added from the data file.
       const addLinks = async (doc) => {
         const { work } = await (await fetch("data/portfolio.template.json")).json();

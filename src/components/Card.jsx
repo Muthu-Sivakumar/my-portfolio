@@ -34,7 +34,7 @@ export default function Card({ card }) {
   return (
     <article className="card">
       <h3 className="card__heading">
-        <span className="card__title">{title}</span> ({numericDates(dates)})
+        <span className="card__title">{title}</span> <span className="card__dates">({numericDates(dates)})</span>
       </h3>
       <div className="card__body">
         <p className="card__strip">

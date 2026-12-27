@@ -22,9 +22,9 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 ## Layout
 
 - One centered frame, up to 1140px wide, with a 1px border and 28px rounded corners. It is centered horizontally. About is centered vertically, and every other page starts at the same top position.
-- Top strip: the site title on the left and the navbar on the right, on lilac, with a 1px dark line below. Up to 700px wide, the title sits above the navbar.
+- Top strip: the site title on the left and the navbar on the right, on lilac, with a 1px dark line below. Up to 700px wide, the title sits above the navbar, both centered, with closer navbar tabs.
 - Navbar: pill links. The current page is filled with the text color; hover is off-white.
-- Page padding: 56px top and sides, 48px bottom (40px and 32px up to 900px wide).
+- Page padding: 56px top and sides, 48px bottom (40px and 32px up to 900px wide, 16px sides up to 700px).
 - Section headings: bold, italic, underlined.
 - Images: 3px border and 28px rounded corners. The About image is 460 x 460px.
 - About text beside the image: "Welcome!" centered at the top of the text column, then the two sections. Up to 1000px wide, the image stacks under the text.
@@ -39,4 +39,5 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
   - Media 4:3, with a see-through circle holding the play or pause symbol. No other hover effect.
   - Description box muted lavender (`#ddd3e3`).
   - Below the card: up to six tags as outlined pills, centered, on two rows.
-  - Links 15px (14px up to 700px wide, 13px up to 340px), description 15px, tags 13px.
+  - Links 15px (14px up to 700px wide, 12px up to 340px), description 15px, tags 13px.
+  - When the title and dates don't fit on one line, the dates wrap as a whole to a centered second line.
