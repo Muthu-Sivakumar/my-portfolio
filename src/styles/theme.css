@@ -233,12 +233,12 @@ html {
 /* The project name and its dates, above the card. */
 .card__heading {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
 }
 
 .card__title {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
 }
 
@@ -248,7 +248,7 @@ html {
   justify-content: space-evenly;
   margin: 0;
   padding: 10px 0;
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
   background: var(--color-navbar);
   border-bottom: 1px solid var(--color-border);
@@ -314,7 +314,7 @@ html {
   flex: 1;
   margin: 0;
   padding: 11px 14px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.45;
   background: var(--color-description);
 }
@@ -327,7 +327,7 @@ html {
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .card__tags li {
@@ -381,12 +381,12 @@ html {
 
   /* Smaller, so the three links fit in a narrow card. */
   .page .card__strip {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 
 @media (max-width: 340px) {
   .page .card__strip {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
