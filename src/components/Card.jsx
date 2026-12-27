@@ -20,16 +20,9 @@ function CardImage({ title, imageUrl }) {
   );
 }
 
-// One endeavor, styled like a trading card, with its links below.
+// One endeavor, styled like a trading card, with its tags below.
 export default function Card({ card }) {
   const { title, dates, imageUrl, videoUrl, descriptionPhrase, description, tags } = card;
-  const { liveUrl, sourceUrl, writeupUrl } = card;
-  // Each link appears only once it has somewhere to go.
-  const textLinks = [
-    ["Source code", sourceUrl],
-    ["How I built it", writeupUrl],
-  ].filter(([, url]) => url);
-
   return (
     <article className="card">
       <div className="card__body">
@@ -45,28 +38,12 @@ export default function Card({ card }) {
         <p className="card__description">
           <strong>{descriptionPhrase}:</strong> {description}
         </p>
-        <ul className="card__tags">
-          {tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
       </div>
-      <div className="card__links">
-        {liveUrl && (
-          <a className="card__live" href={liveUrl} target="_blank" rel="noreferrer">
-            Live site
-          </a>
-        )}
-        {textLinks.length > 0 && (
-          <p className="card__text-links">
-            {textLinks.map(([label, url]) => (
-              <a key={label} href={url} target="_blank" rel="noreferrer">
-                {label}
-              </a>
-            ))}
-          </p>
-        )}
-      </div>
+      <ul className="card__tags">
+        {tags.map((tag) => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
     </article>
   );
 }

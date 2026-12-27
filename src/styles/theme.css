@@ -219,7 +219,7 @@ html {
   text-align: center;
 }
 
-/* Grows so the links in a row line up. */
+/* Grows so the tags in a row line up. */
 .card__body {
   flex: 1;
   display: flex;
@@ -308,7 +308,6 @@ html {
   font-size: 14px;
   line-height: 1.45;
   background: var(--color-description);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .card__tags {
@@ -316,43 +315,16 @@ html {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
-  margin: 0;
-  padding: 10px 12px;
+  margin: 8px 0 0;
+  padding: 0;
   list-style: none;
   font-size: 12px;
-  background: var(--color-description);
 }
 
 .card__tags li {
   padding: 1px 7px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-}
-
-.card__links {
-  /* The same height with or without the button, so card bodies line up. */
-  min-height: 58px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-.page .card__live {
-  padding: 4px 22px;
-  border-radius: 999px;
-  color: var(--color-surface);
-  background: var(--color-text);
-  text-decoration: none;
-}
-
-.card__text-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin: 0;
 }
 
 /* Narrower windows are too tight for the text to sit beside the image. */

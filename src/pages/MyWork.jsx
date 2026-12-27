@@ -23,7 +23,7 @@ function newestFirst(a, b) {
 export default function MyWork() {
   return (
     <div className="work">
-      <h2>My Work</h2>
+      <h2>Full-Stack Projects</h2>
       {SECTIONS.filter((key) => data.work[key].length > 0).map((key) => (
         <section key={key} className="work__section">
           <div className="work__cards">

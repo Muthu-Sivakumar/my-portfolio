@@ -129,7 +129,16 @@
           .card__strip .card__dates { display: none; }
           .card > .card__dates { margin-top: 8px; font-size: 13px; }
         `,
+        // The tags outside the card, between it and the links.
+        28: `
+          .card__body > .card__tags { display: none; }
+          .card__body .card__description { border-bottom: 0; }
+          .card > .card__tags { margin-top: 8px; padding: 0; background: none; }
+          .page .card__live { padding: 0; color: var(--color-text); background: none; text-decoration: underline; }
+        `,
+        // 29: the same as 28, with no links.
       };
+      STYLES[29] = STYLES[28] + ".card__links { display: none; }";
       const version = new URLSearchParams(location.search).get("v");
       const frame = document.querySelector("iframe");
 
@@ -141,11 +150,23 @@
         // Repeats each section's card until the row has three, including
         // after moving between pages.
         const fill = () => {
+          if (version === "29") {
+            for (const title of doc.querySelectorAll(".work h2")) {
+              if (title.textContent !== "Full-Stack Projects") title.textContent = "Full-Stack Projects";
+            }
+          }
+          if (version === "28" || version === "29") {
+            for (const card of doc.querySelectorAll(".card")) {
+              if (card.querySelector(":scope > .card__tags")) continue;
+              // A copy, so React keeps the original it manages.
+              card.querySelector(".card__body").after(card.querySelector(".card__tags").cloneNode(true));
+            }
+          }
           if (version === "27") {
             for (const card of doc.querySelectorAll(".card")) {
               if (card.querySelector(":scope > .card__dates")) continue;
               // A copy, so React keeps the original it manages.
-              card.querySelector(".card__links").before(card.querySelector(".card__dates").cloneNode(true));
+              card.append(card.querySelector(".card__dates").cloneNode(true));
             }
           }
           if (version === "26") {

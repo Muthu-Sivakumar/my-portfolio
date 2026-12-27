@@ -33,9 +33,9 @@ The palette is "E: Lavender", chosen from the comparison page ([palettes.html](p
 
 - Card styles (My Work loop). Built with placeholders, awaiting review:
   - 300px wide, 3px border, 22px rounded corners; rows wrap and are centered, 48px between cards and 32px between rows.
-  - 32px between the "My Work" title and the first row.
+  - 32px between the "Full-Stack Projects" heading and the first row.
   - Top strip lilac (`#cdbfd6`): title at the left, numeric dates (`03/2024 - 02/2025`) at the right. No status label or dot.
   - Media 4:3, with a see-through circle holding the play or pause symbol. No other hover effect.
-  - Description box muted lavender (`#ddd3e3`), up to three tags as outlined pills, centered, on one row, over the same lavender.
-  - Below the card: a filled "Live site" button, then "Source code" and "How I built it" links.
-  - Title 15px, dates 14px, description 14px, tags 12px, links 14px.
+  - Description box muted lavender (`#ddd3e3`).
+  - Below the card: up to three tags as outlined pills, centered, on one row. No links.
+  - Title 15px, dates 14px, description 14px, tags 12px.
